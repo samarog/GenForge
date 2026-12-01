@@ -14,6 +14,9 @@ class Monster(Character):
 if __name__ == "__main__": # it only runs if directly called
     monster = Monster("Gojira", 100, 50, 50, 50)
     monster.take_damage(30)
+    print(monster.get_role())
     print(monster.name)
     print(monster.hp)
+
+    print(monster)
 # end run
