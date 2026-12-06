@@ -12,33 +12,50 @@ class Battle:
     def simulate_battle(self):
         if not self.hero.is_alive or not self.monster.is_alive:
             return
+
         while self.hero.is_alive and self.monster.is_alive:
-            if (self.hero.speed >= self.monster.speed):
+
+            if self.hero.speed >= self.monster.speed:
                 self.hero.attack_target(self.monster)
-                if (self.hero.speed / self.monster.speed >= 2):
+
+                if self.hero.speed >= self.monster.speed * 2:
                     self.hero.attack_target(self.monster)
-                self.monster.attack_target(self.hero)
-            elif (self.monster.speed >= self.hero.speed):
-                self.monster.attack_target(self.hero)
-                if (self.monster.speed / self.hero.speed >= 2):
+
+                if self.monster.is_alive:
                     self.monster.attack_target(self.hero)
-                self.hero.attack_target(self.monster)
-            print(f"####### Turn: {self.turn}. ")
+
+            else:
+                self.monster.attack_target(self.hero)
+
+                if self.monster.speed >= self.hero.speed * 2:
+                    self.monster.attack_target(self.hero)
+
+                if self.hero.is_alive:
+                    self.hero.attack_target(self.monster)
+
+            print(f"####### End of turn: {self.turn}")
             print(f"{self.hero.name} has currently {self.hero.hp} HP.")
             print(f"{self.monster.name} has currently {self.monster.hp} HP.")
-            print(f" ")
+            print()
+
             self.turn += 1
+
+        # Determine the winner
+        if self.hero.is_alive:
+            print(f"{self.hero.name} wins after {self.turn} turns!")
+        else:
+            print(f"{self.monster.name} wins after {self.turn} turns!")
 # run
 
-odin = Hero("Odin", 100, 40, 30, 30)
-thor = Hero("Thor", 100, 40, 30, 30)
+odin = Hero("Odin", 100, 40, 30, 60)
+# thor = Hero("Thor", 100, 40, 30, 30)
 gojira = Monster("Gojira", 100, 50, 30, 20)
-shaoKhan = Monster("Shao Khan", 110, 60, 15, 15)
+# shaoKhan = Monster("Shao Khan", 110, 60, 15, 15)
 
 battle = Battle(odin, gojira)
-battle2 = Battle(thor, shaoKhan)
+# battle2 = Battle(thor, shaoKhan)
 
 battle.simulate_battle()
-battle2.simulate_battle()
+# battle2.simulate_battle()
 
 # end run
