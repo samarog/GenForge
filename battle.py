@@ -43,20 +43,20 @@ class Battle:
 
             self.turn += 1
 
-        # Determine the winner
+        # ...... and the winner is:
         if self.hero.is_alive:
             print(f"{self.hero.name} wins after {self.turn} turns!")
         else:
             print(f"{self.monster.name} wins after {self.turn} turns!")
 # run
 
-odin = Hero("Odin", 100, 40, 30, 60)
+odin = Hero("Odin", 100, 30, 20, 50)
 # thor = Hero("Thor", 100, 40, 30, 30)
-gojira = Monster("Gojira", 100, 50, 30, 20)
-# shaoKhan = Monster("Shao Khan", 110, 60, 15, 15)
+gojira = Monster("Gojira", 100, 30, 30, 40)
+# kong = Monster("Kong", 110, 60, 15, 15)
 
 battle = Battle(odin, gojira)
-# battle2 = Battle(thor, shaoKhan)
+# battle2 = Battle(thor, kong)
 
 battle.simulate_battle()
 # battle2.simulate_battle()

@@ -12,7 +12,7 @@ class Hero(Character):
 
 # run
 if __name__ == "__main__":
-    hero = Hero("Odin", 100, 50, 50, 50)
+    hero = Hero("Odin", 100, 25, 50, 25)
     print(hero.get_role())
     print(hero.name)
     print(hero.hp)
