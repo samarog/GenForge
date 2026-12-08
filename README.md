@@ -2,16 +2,39 @@
 
 Academic project for **Advanced Programming in Python**.
 
-> **Status:** turn-based combat prototype implemented. Evolutionary optimization and experiments are pending.
+> **Status (December 2026):** functional turn-based combat prototype with speed-based turn order, capped defense, reduced-damage second attacks, and hero-only fatigue. The 200-point character budget has been defined and constructor validation has been discussed/implemented during development, but the latest source files have not been independently reviewed. Structured results, fitness, genetic optimization, and experiments remain pending.
 
 ## Current implementation
 
-- `character.py` defines the abstract `Character` class, with name, HP, attack, defense, and speed. It implements damage handling, the `is_alive` property, and a shared attack method. Damage is at least one point, HP stops at zero, and defeated characters cannot attack or be attacked.
-- `hero.py` and `monster.py` define `Hero` and `Monster`, which inherit from `Character` and implement `get_role()` and `__str__()`.
-- `battle.py` defines `Battle`. The faster character attacks first, with ties going to the hero. A character with at least twice its opponent's speed can attack twice per turn. The simulator prints the turn count and remaining HP and includes two example matches.
-- The prototype uses predefined characters. The fixed point budget, population, fitness, genetic operators, automated experiments, and result tracking remain planned. The simulator currently prints its progress. It still needs to return an outcome that an experiment can use.
+- `character.py` defines abstract `Character` (`ABC`) with `name`, `hp`, `attack`, `defense`, and `speed`, plus `take_damage()`, `attack_target()`, `is_alive`, and abstract `get_role()`.
+- `hero.py` and `monster.py` define `Hero` and `Monster`, inherit shared behavior, and implement `get_role()` and `__str__()`.
+- `battle.py` defines `Battle` and its `simulate_battle()` loop. The faster character attacks first; equal speeds favor the hero. An attacker with at least twice the opponent's speed gets **one additional attack** at **60% of the normal damage** (never more than two attacks in a turn).
+- Defense may cancel **at most 80% of the incoming attack**. Damage is rounded up to an integer, with at least 1 damage for a valid attack.
+- **Hero-only fatigue** starts at the end of turn **10**: the hero loses 2 HP if **both characters are still alive** after attacks. Monsters do not suffer fatigue. Losing HP to fatigue can end the battle.
+- The battle currently **prints** turn-by-turn HP and announces a winner. It does **not yet return a structured result** suitable for automatic fitness calculation. In the last shared version, the final winner message has an off-by-one turn count (`self.turn` is increased after each completed turn).
+- The agreed character build uses **exactly 200 points** across HP + attack + defense + speed, with HP > 0, speed > 0, attack >= 0, and defense >= 0. Constructor validation was discussed in the implementation; confirm that these checks are present in the committed `character.py` and that all example characters comply.
+- The prototype currently uses hand-written character builds. Random populations, fitness scoring, genetic operators, automated experiments, and result tracking remain planned.
 
-The initial proposal below describes the attribute-optimization direction. The final section presents three options for the group to discuss.
+### Combat rules (current design)
+
+| Rule | Definition |
+| --- | --- |
+| Attribute budget | `hp + attack + defense + speed == 200` at character creation |
+| Attribute bounds | `hp > 0`, `speed > 0`, `attack >= 0`, `defense >= 0` |
+| Initiative | Higher `speed` attacks first; ties favor `Hero` |
+| Extra attack | If `attacker.speed >= defender.speed * 2`, one extra attack (maximum two) |
+| Extra-attack damage | 60% of the regular calculated damage, rounded up |
+| Maximum defense block | `min(target.defense, attacker.attack * 0.8)` |
+| Regular damage | `max(1, ceil(attacker.attack - effective_defense))` |
+| Multiplied damage | `max(1, ceil((attacker.attack - effective_defense) * multiplier))` |
+| Defeated characters | HP cannot drop below 0; a defeated character cannot attack |
+| Fatigue | At the **end** of every turn from turn 10 onward, hero loses 2 HP **only if both are alive** |
+| Critical hits | Not included (deliberate decision) |
+| Winner | The surviving character when the loop ends; currently printed, not returned |
+
+**Important distinction:** starting HP is part of the 200-point *build*, but HP also decreases during battle. For evolution, always score characters using their **initial build** and start each match with **fresh instances**. The combat HP remaining is a separate outcome measure.
+
+**Scope note:** the rules above reflect the most recently shared code and decisions, not an automated verification of the full repository. The README retains three possible evolutionary directions in Section 11; the group has not yet selected one.
 
 ## 1. Overview
 
@@ -23,7 +46,7 @@ The project will be developed in Python, initially as a console application, wit
 
 ## 2. Problem and Objective
 
-Each Warrior has a limited pool of points to distribute among attributes such as **health, attack, and defense**. The distribution influences battle outcomes: investing more points in one attribute means investing fewer points in another.
+Each Warrior has a limited pool of points to distribute among the four attributes **health (HP), attack, defense, and speed**. The distribution influences battle outcomes: investing more points in one attribute means investing fewer points in another.
 
 **Main objective:** implement and analyze a character evolution process that seeks to improve combat performance **while keeping the total attribute-point budget constant**.
 
@@ -35,7 +58,7 @@ Evolution must be observable and measurable, rather than merely represented by v
 
 ### Supporting Research Questions
 
-1. Which distributions of health, attack, and defense perform best under the defined combat rules?
+1. Which distributions of health, attack, defense, and speed perform best under the defined combat rules?
 2. Does performance improve consistently across generations, or does it tend to plateau?
 3. How do results change when the mutation probability is adjusted?
 4. Does a character configuration that performs well against one opponent also perform well against other types of opponents?
@@ -49,9 +72,9 @@ These are **questions to investigate**, not conclusions assumed in advance.
 ### Included in the First Version
 
 - **One evolvable character type:** Warrior.
-- **Three main attributes:** health, attack, and defense.
-- **A fixed attribute-point budget** for each Warrior.
-- **Automatic turn-based battles** with simple, explicit rules.
+- **Four attributes:** HP, attack, defense, and speed.
+- **Exactly 200 points** per character build, with positive initial HP and speed.
+- **Automatic turn-based battles** with speed-based initiative, capped defense, one possible reduced-damage extra attack, and hero-only fatigue.
 - **Up to three opponent types**, each with a distinct profile.
 - **A population of Warriors** with different attribute distributions.
 - **Selection of stronger candidates and mutation** to produce new generations.
@@ -68,7 +91,7 @@ These are **questions to investigate**, not conclusions assumed in advance.
 
 ## 5. Intended Workflow
 
-1. Define the combat rules and create a character with specified attributes.
+1. Define and validate a 200-point character build with four attributes.
 2. Simulate a complete battle and determine its winner.
 3. Generate a group of Warriors with the same total attribute-point budget.
 4. Have each Warrior face a comparable set of opponents.
@@ -82,15 +105,17 @@ These are **questions to investigate**, not conclusions assumed in advance.
 ## 6. Python Concepts to Explore
 
 - Object-oriented programming: classes, objects, constructors, attributes, and methods.
+- Abstract base classes (`ABC`), inheritance, overriding, and polymorphism with `Character`, `Hero`, and `Monster`.
 - Composition and separation of responsibilities among characters, battles, and evolution.
 - Data structures: lists and dictionaries.
-- Loops, conditionals, functions, and parameter validation.
+- Loops, conditionals, functions, and parameter validation (including exceptions).
+- Optional exploration of `lambda`, generator expressions, and `all()` for composing validations; readability takes priority over forcing functional patterns.
 - Pseudorandom numbers and random **seeds** for reproducibility.
 - Evaluation (**fitness**), selection, and mutation.
 - Basic statistics for interpreting results (for example, win rates and averages).
 - Reading and writing JSON, **if needed** to save experiments.
 
-Inheritance and polymorphism may be introduced only when they serve a genuine need in the character design. They are not artificial requirements.
+Inheritance and polymorphism are already present in the character hierarchy. Higher-order functions may be useful later for passing fitness or selection functions, but are not required for every validation.
 
 ## 7. Planned Experiments and Metrics
 
@@ -109,33 +134,30 @@ To evaluate the algorithm, we may collect:
 
 ## 8. Decisions Still to Be Made
 
-These choices will be made and justified during implementation rather than fixed prematurely:
+### Already agreed
 
-- Total attribute-point budget and minimum/maximum values for each attribute.
-- Damage formula, turn order, and victory conditions.
-- Characteristics of the different opponents.
-- Exact fitness formula and how defeats are penalized.
-- Population size, number of generations, and mutation probability.
-- Selection strategy and possible preservation of the best candidates (**elitism**).
-- How results will be displayed and saved.
+- Each initial character build allocates **exactly 200 points** across four attributes.
+- Starting HP and speed must be positive; attack and defense cannot be negative.
+- Initiative uses speed; hero wins speed ties.
+- Maximum two attacks per turn; extra attack at 60% damage.
+- Defense blocks no more than 80% of incoming attack.
+- Fatigue affects only the hero after turn 10, and only while both combatants remain alive.
+- Critical hits are excluded, to avoid luck factor to be factored in the genetic algorithm.
 
-## 9. Development Plan — Micro-Steps
+### Still open
 
-- [ ] **Step 1:** define the three attributes and the point budget.
-- [x] **Step 2:** create the base `Character` class and concrete `Hero` class, with examples of object creation.
-- [x] **Step 3:** define an opponent and implement damage calculation.
-- [x] **Step 4:** implement an automatic battle prototype with example matches. Returning a structured result is part of the next phase.
-- [ ] **Step 5:** generate several random Warriors, all with the same point budget.
-- [ ] **Step 6:** define fitness and evaluate each Warrior.
-- [ ] **Step 7:** implement candidate selection.
-- [ ] **Step 8:** implement mutations that preserve the point budget.
-- [ ] **Step 9:** run evolution across multiple generations.
-- [ ] **Step 10:** record, compare, and interpret the results.
-- [ ] **Step 11:** test edge cases, review the code, and prepare the presentation.
+- Confirm constructor validation against the actual committed files and ensure test builds total 200.
+- Correct the off-by-one winner turn count; decide how to represent failed-to-start battles.
+- Return a structured battle outcome and allow quiet simulations for bulk evaluation.
+- Define opponent profiles and whether they must all follow the same 200-point budget.
+- Decide exact fitness formula, tie-breaking, and treatment of losses.
+- Set population size, number of generations, mutation probability, and selection method.
+- Decide whether to use elitism and whether crossover is in scope.
+- Determine how results will be saved and displayed.
 
-Each step should produce something small, executable, and understandable before moving to the next.
+Checked items reflect the shared implementation and design discussion. Completion of source-level validation and tests still requires verification.
 
-## 10. Success Criteria
+## 9. Success Criteria
 
 The project will be considered complete when it is possible to:
 
@@ -147,8 +169,7 @@ The project will be considered complete when it is possible to:
 
 **Important:** evolutionary improvement is not guaranteed in every run. If tests show stagnation or inconsistent results, those are also valid findings to analyze.
 
-
-## 11. Genetic algorithm options for the group
+## 10. Genetic algorithm options for the group
 
 ### Shared work for all three options
 
@@ -161,7 +182,7 @@ The project will be considered complete when it is possible to:
 
 **Question.** What distribution of points gives the best performance against a fixed opponent?
 
-- Represent a hero as `[hp, attack, defense, speed]`. Define a common total budget and legal minimums and maximums, including positive HP and speed. Generate a population of valid builds and keep the opponent's stats fixed.
+- Represent a hero as `[hp, attack, defense, speed]`. Use the 200-point budget and agreed minimums, including positive HP and speed. Generate a population of valid builds and keep the opponent's stats fixed.
 - Run one match per candidate. Rank wins ahead of losses. Among wins, prefer higher remaining HP as a fraction of starting HP. Among losses, prefer lower remaining opponent HP.
 - Mutate by moving points from one attribute to another within the bounds. If the group includes crossover, combine attributes from both parents and repair the child to restore the budget and bounds.
 - Compare the evolved build with random valid builds. Show the final stats, the outcome against the fixed opponent, and how the best fitness changes across generations.
@@ -193,6 +214,6 @@ The project will be considered complete when it is possible to:
 
 ### Connection to the coursework
 
-All three options use object-oriented programming for characters and battles, functions passed as arguments for fitness and ranking, and genetic algorithms for evaluating, selecting, and mutating candidates. 
-Option 2 applies the multidimensional fitness covered in class directly. 
-The shared tests can use `unittest` to verify combat behavior and the validity of offspring.
+All three options use object-oriented programming for characters and battles, and genetic algorithms for evaluating, selecting, and mutating candidates. Passing fitness or ranking functions as arguments is an available higher-order-function technique, not yet implemented. 
+Option 2 would apply multidimensional fitness across several opponent profiles. 
+The shared tests can use `unittest` to verify initiative, damage rounding, the 80% defense cap, the two-attack limit, fatigue edge cases, 200-point validation, turn counting, and the validity of offspring.
