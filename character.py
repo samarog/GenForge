@@ -10,6 +10,14 @@ class Character(ABC):
         self.attack = attack
         self.defense = defense
         self.speed = speed
+
+        total_points = hp + attack + defense + speed
+
+        if hp <= 0 or speed <= 0 or attack < 0 or defense < 0:
+            raise ValueError("Invalid character attributes.")
+
+        if total_points != 200:
+            raise ValueError(f"Character must have exactly 200 points. Received: {total_points}")
 # end constructor
 
 # behaviors
