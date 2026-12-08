@@ -1,5 +1,6 @@
 # Abstract Class: Character
 
+import math
 from abc import ABC, abstractmethod
 class Character(ABC):
 
@@ -39,11 +40,14 @@ class Character(ABC):
         if self.hp <= 0:
             self.hp = 0
 
-    def attack_target(self, target: Character) -> None:
+
+    def attack_target(self, target: Character, multiplier: float = 1) -> None:
         if not self.is_alive or not target.is_alive:
             return
 
-        damage: int = max(1, self.attack - target.defense)
+        maximum_block: float = self.attack * 0.8
+        effective_defense: float = min(target.defense, maximum_block)
+        damage: int = max(1, math.ceil((self.attack - effective_defense) * multiplier))
         target.take_damage(damage)
 
     @property

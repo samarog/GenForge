@@ -19,7 +19,7 @@ class Battle:
                 self.hero.attack_target(self.monster)
 
                 if self.hero.speed >= self.monster.speed * 2:
-                    self.hero.attack_target(self.monster)
+                    self.hero.attack_target(self.monster, 0.6)
 
                 if self.monster.is_alive:
                     self.monster.attack_target(self.hero)
@@ -28,10 +28,13 @@ class Battle:
                 self.monster.attack_target(self.hero)
 
                 if self.monster.speed >= self.hero.speed * 2:
-                    self.monster.attack_target(self.hero)
+                    self.monster.attack_target(self.hero, 0.6)
 
                 if self.hero.is_alive:
                     self.hero.attack_target(self.monster)
+
+            if self.turn >= 10 and self.hero.is_alive and self.monster.is_alive:
+                self.hero.take_damage(2)
 
             print(f"####### End of turn: {self.turn}")
             print(f"{self.hero.name} has currently {self.hero.hp} HP.")
