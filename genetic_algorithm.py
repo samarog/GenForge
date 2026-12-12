@@ -1,5 +1,14 @@
 import random
 
+# rules
+MIN_HP: int = 50
+
+# cuts
+samples = random.sample(range(1, 150), 3)
+cuts = sorted(samples)
+print(cuts)
+
+# genotype generator
 def gene_generator() -> list[int]:
     """
     Generate a random genotype with exactly 200 attribute points.
