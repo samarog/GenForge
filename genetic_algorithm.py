@@ -109,3 +109,9 @@ selected = tournament_selection(results)
 print(f"Selected: {selected[0]}")
 print(f"Genes: {selected[1]}")
 print(f"Fitness: {selected[2]:.4f}")
+
+## mutation phase
+
+parent_genotype = selected[1]
+child_genotype = parent_genes.copy() # <---- shallow copy, so it doesnt reference the same parent object
+child_genes_to_mutate = random.sample(range(4), 2) # <---- sampling again
