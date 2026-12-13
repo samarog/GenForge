@@ -15,7 +15,7 @@ def gene_generator() -> list[int]:
     """
 
     # Cuts
-    samples = random.sample(range(1, 150), 3)
+    samples = random.sample(range(1, 147), 3)
     cuts = sorted(samples)
 
     # Strip calculation
