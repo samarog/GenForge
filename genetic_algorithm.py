@@ -174,3 +174,44 @@ assert len(next_population) == 30
 
 print(f"Generation 1: {len(population)} heroes")
 print(f"Generation 2: {len(next_population)} heroes")
+
+# Create heroes
+heroes = []
+results = []
+
+for p in population:
+    name = Halfling.generate(Halfling.HalflingType.Male)
+    hero = Hero(name, *p)
+    heroes.append(hero)
+
+def evaluate_population(population: list[list[int]]) -> list[tuple]:
+    heroes = []
+    results = []
+
+    # Create heroes
+    for genes in population:
+        name = Halfling.generate(Halfling.HalflingType.Male)
+        hero = Hero(name, *genes)
+        heroes.append(hero)
+
+    # Evaluate fitness
+    evaluator = Fitness()
+
+    for genes, hero in zip(population, heroes):
+        gojira = Monster("Gojira", 100, 50, 30, 20)
+
+        battle = Battle(hero, gojira)
+        winner = battle.simulate_battle(verbose=False)
+
+        fitness = evaluator.calculate_fitness(
+            hero_won=winner is hero,
+            turns=battle.turn,
+            hero_initial_hp=battle.hero_initial_hp,
+            hero_remaining_hp=battle.hero.hp,
+            monster_initial_hp=battle.monster_initial_hp,
+            monster_remaining_hp=battle.monster.hp
+        )
+
+        results.append((hero.name, genes, fitness))
+
+    return results
