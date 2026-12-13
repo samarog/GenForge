@@ -230,41 +230,25 @@ def next_generation(results: list[tuple]) -> list[list[int]]:
 
 if __name__ == "__main__":
 
-    # Generation 0
+    # Initial population (G0)
     population = batch_generator(POPULATION_SIZE)
-    results = evaluate_population(population)
 
-    # Elitism
-    ranked = sorted(results, key=lambda result: result[2], reverse=True)
-    elite = ranked[:ELITE_SIZE]
+    # Evolution: G0 to G50
+    for generation in range(51):
 
-    # Next generation
-    next_population = []
+        # Evaluate current generation
+        results = evaluate_population(population)
 
-    for hero in elite:
-        next_population.append(hero[1].copy())
+        # Find best individual
+        best = max(results, key=lambda result: result[2])
 
-    # Fill the next generation
-    while len(next_population) < POPULATION_SIZE:
-        parent = tournament_selection(results)
-        child_genotype = mutate(parent[1])
-        next_population.append(child_genotype)
+        print(
+            f"G{generation:02d} | "
+            f"Best: {best[0]} | "
+            f"Genes: {best[1]} | "
+            f"Fitness: {best[2]:.4f}"
+        )
 
-    # Evaluate generation 1
-    next_results = evaluate_population(next_population)
-
-    # Compare generations
-    best_gen0 = max(results, key=lambda result: result[2])
-    best_gen1 = max(next_results, key=lambda result: result[2])
-
-    print("\n--- GENERATION 0 ---")
-    print(f"Population: {len(population)}")
-    print(f"Best hero: {best_gen0[0]}")
-    print(f"Genes: {best_gen0[1]}")
-    print(f"Fitness: {best_gen0[2]:.4f}")
-
-    print("\n--- GENERATION 1 ---")
-    print(f"Population: {len(next_population)}")
-    print(f"Best hero: {best_gen1[0]}")
-    print(f"Genes: {best_gen1[1]}")
-    print(f"Fitness: {best_gen1[2]:.4f}")
+        # Create next generation (except after G50)
+        if generation < 50:
+            population = next_generation(results)
