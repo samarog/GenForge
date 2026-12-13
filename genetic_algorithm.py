@@ -87,4 +87,9 @@ for genes, hero in zip(population, heroes):
         monster_remaining_hp=battle.monster.hp
     )
 
-    results.append((genes, fitness))
+    results.append((hero.name, genes, fitness))
+
+ranked = sorted(results, key=lambda result: result[2], reverse=True)
+
+for name, genes, fitness in ranked[:5]:
+    print(f"{name} | Genes: {genes} | Fitness: {fitness:.4f}")
