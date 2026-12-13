@@ -94,15 +94,15 @@ for genes, hero in zip(population, heroes):
 # for name, genes, fitness in ranked[:5]:
 #    print(f"{name} | Genes: {genes} | Fitness: {fitness:.4f}")
 
-def tournament_selection(results):
+def tournament_selection(results, verbose: bool = False):
     tournament = random.sample(results, 3)
-    print(f"")
 
-    for selected in tournament:
-        print(f"Sample - Name: {selected[0]}, Genes: {selected[1]}, Fitness: {selected[2]:.4f}")
-
+    if verbose:
+        for selected in tournament:
+            print(f"Sample - Name: {selected[0]}, Genes: {selected[1]}, Fitness: {selected[2]:.4f}"
+            )
     winner = max(tournament, key = lambda candidate: candidate[2])
-    return winner
+    return winner # returns the tuple we need for the selection + mutation
 
 selected = tournament_selection(results)
 
