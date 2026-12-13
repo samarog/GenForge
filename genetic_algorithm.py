@@ -89,7 +89,23 @@ for genes, hero in zip(population, heroes):
 
     results.append((hero.name, genes, fitness))
 
-ranked = sorted(results, key=lambda result: result[2], reverse=True)
+# ranked = sorted(results, key = lambda result: result[2], reverse = True)
 
-for name, genes, fitness in ranked[:5]:
-    print(f"{name} | Genes: {genes} | Fitness: {fitness:.4f}")
+# for name, genes, fitness in ranked[:5]:
+#    print(f"{name} | Genes: {genes} | Fitness: {fitness:.4f}")
+
+def tournament_selection(results):
+    tournament = random.sample(results, 3)
+    print(f"")
+
+    for selected in tournament:
+        print(f"Sample - Name: {selected[0]}, Genes: {selected[1]}, Fitness: {selected[2]:.4f}")
+
+    winner = max(tournament, key = lambda candidate: candidate[2])
+    return winner
+
+selected = tournament_selection(results)
+
+print(f"Selected: {selected[0]}")
+print(f"Genes: {selected[1]}")
+print(f"Fitness: {selected[2]:.4f}")
