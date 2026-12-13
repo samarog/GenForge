@@ -145,3 +145,17 @@ def mutate(parent_genotype: list[int]) -> list[int]:
     return child_genotype
 
 child_genotype = mutate(parent_genotype)
+
+# Elitism
+ranked = sorted(results, key=lambda result: result[2], reverse=True)
+
+elite = ranked[:2]
+
+# Next generation
+next_population = []
+
+for hero in elite:
+    genes = hero[1].copy()
+    next_population.append(genes)
+
+print(f"Next population: {len(next_population)} heroes")
