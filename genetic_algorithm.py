@@ -242,11 +242,15 @@ if __name__ == "__main__":
         # Find best individual
         best = max(results, key=lambda result: result[2])
 
+        # Calculate genetic diversity
+        unique_genotypes = len(set(tuple(genes) for genes in population))
+
         print(
             f"G{generation:02d} | "
             f"Best: {best[0]} | "
             f"Genes: {best[1]} | "
-            f"Fitness: {best[2]:.4f}"
+            f"Fitness: {best[2]:.4f} | "
+            f"Unique: {unique_genotypes}/{POPULATION_SIZE}"
         )
 
         # Create next generation (except after G50)
