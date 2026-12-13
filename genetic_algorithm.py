@@ -113,5 +113,10 @@ print(f"Fitness: {selected[2]:.4f}")
 ## mutation phase
 
 parent_genotype = selected[1]
-child_genotype = parent_genes.copy() # <---- shallow copy, so it doesnt reference the same parent object
-child_genes_to_mutate = random.sample(range(4), 2) # <---- sampling again
+child_genotype = parent_genotype.copy() # <---- shallow copy, so it doesnt reference the same parent object
+
+source, target = random.sample(range(4), 2) # <---- sampling again. source gives, target recieves
+child_genotype[source] -= 5
+child_genotype[target] += 5
+
+print(child_genotype)
