@@ -7,9 +7,11 @@ class Battle:
     def __init__(self, hero: Hero, monster: Monster):
         self.hero = hero
         self.monster = monster
+        self.hero_initial_hp = hero.hp
+        self.monster_initial_hp = monster.hp
         self.turn = 1
 
-    def simulate_battle(self, verbose=True):
+    def simulate_battle(self, verbose=False):
         if not self.hero.is_alive or not self.monster.is_alive:
             return
 
@@ -46,20 +48,14 @@ class Battle:
 
         # ...... and the winner is:
         if self.hero.is_alive:
-            print(f"{self.hero.name} wins after {self.turn} turns!")
-        else:
-            print(f"{self.monster.name} wins after {self.turn} turns!")
+            return self.hero
+
+        return self.monster
 # run
-
-odin = Hero("Odin", 100, 30, 20, 50)
-# thor = Hero("Thor", 100, 40, 30, 30)
-gojira = Monster("Gojira", 100, 30, 30, 40)
-# kong = Monster("Kong", 110, 60, 15, 15)
-
-battle = Battle(odin, gojira)
-# battle2 = Battle(thor, kong)
-
-battle.simulate_battle()
-# battle2.simulate_battle()
+if __name__ == "__main__":
+    odin = Hero("Odin", 100, 30, 20, 50)
+    gojira = Monster("Gojira", 100, 30, 30, 40)
+    battle = Battle(odin, gojira)
+    battle.simulate_battle()
 
 # end run

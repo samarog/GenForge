@@ -1,17 +1,18 @@
 # Genotype Generator
 import random
 from FantasyNameGenerator.DnD import Halfling
-
 from hero import Hero
 from monster import Monster
 from battle import Battle
+from fitness import Fitness
 
-# Rules
+# Constants
 MIN_HP: int = 50
 MIN_ATTACK: int = 1
 MIN_DEFENSE: int = 1
 MIN_SPEED: int = 1
 
+# Gene Engine
 def gene_generator() -> list[int]:
     """
     Generate a random genotype with exactly 200 attribute points.
@@ -40,8 +41,7 @@ def gene_generator() -> list[int]:
 
     return [hp, attack, defense, speed]
 
-# populator
-
+# Population Engine
 def batch_generator(size: int) -> list[list[int]]:
     batch = []
 
@@ -52,18 +52,39 @@ def batch_generator(size: int) -> list[list[int]]:
 
 population = batch_generator(30)
 
+# Create heroes
 heroes = []
+results = []
 
 for p in population:
     name = Halfling.generate(Halfling.HalflingType.Male)
     hero = Hero(name, *p)
     heroes.append(hero)
 
-for h in heroes:
-    print(h)
+# for h in heroes:
+#    print(h)
 
-for hero in heroes:
+# Eval fitness
+evaluator = Fitness()
+
+for genes, hero in zip(population, heroes):
     gojira = Monster("Gojira", 100, 50, 30, 20)
 
     battle = Battle(hero, gojira)
-    battle.simulate_battle(verbose=True)
+    winner = battle.simulate_battle(verbose=False)
+
+    if winner is hero:
+        print(f"{hero.name} wins after {battle.turn} turns!")
+    else:
+        print(f"{gojira.name} wins after {battle.turn} turns!")
+
+    fitness = evaluator.calculate_fitness(
+        hero_won=winner is hero,
+        turns=battle.turn,
+        hero_initial_hp=battle.hero_initial_hp,
+        hero_remaining_hp=battle.hero.hp,
+        monster_initial_hp=battle.monster_initial_hp,
+        monster_remaining_hp=battle.monster.hp
+    )
+
+    results.append((genes, fitness))
