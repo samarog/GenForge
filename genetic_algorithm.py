@@ -1,7 +1,10 @@
 # Genotype Generator
 import random
 from FantasyNameGenerator.DnD import Halfling
+
 from hero import Hero
+from monster import Monster
+from battle import Battle
 
 # Rules
 MIN_HP: int = 50
@@ -58,3 +61,9 @@ for p in population:
 
 for h in heroes:
     print(h)
+
+for hero in heroes:
+    gojira = Monster("Gojira", 100, 50, 30, 20)
+
+    battle = Battle(hero, gojira)
+    battle.simulate_battle(verbose=True)

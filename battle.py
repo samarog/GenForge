@@ -9,7 +9,7 @@ class Battle:
         self.monster = monster
         self.turn = 1
 
-    def simulate_battle(self):
+    def simulate_battle(self, verbose=True):
         if not self.hero.is_alive or not self.monster.is_alive:
             return
 
@@ -36,10 +36,11 @@ class Battle:
             if self.turn >= 10 and self.hero.is_alive and self.monster.is_alive:
                 self.hero.take_damage(2)
 
-            print(f"####### End of turn: {self.turn}")
-            print(f"{self.hero.name} has currently {self.hero.hp} HP.")
-            print(f"{self.monster.name} has currently {self.monster.hp} HP.")
-            print()
+            if verbose:
+                print(f"####### End of turn: {self.turn}")
+                print(f"{self.hero.name} has currently {self.hero.hp} HP.")
+                print(f"{self.monster.name} has currently {self.monster.hp} HP.")
+                print()
 
             self.turn += 1
 
