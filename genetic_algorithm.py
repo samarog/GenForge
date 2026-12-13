@@ -110,13 +110,38 @@ print(f"Selected: {selected[0]}")
 print(f"Genes: {selected[1]}")
 print(f"Fitness: {selected[2]:.4f}")
 
-## mutation phase
-
+# mutation phase
 parent_genotype = selected[1]
-child_genotype = parent_genotype.copy() # <---- shallow copy, so it doesnt reference the same parent object
 
-source, target = random.sample(range(4), 2) # <---- sampling again. source gives, target recieves
-child_genotype[source] -= 5
-child_genotype[target] += 5
+def mutate(parent_genotype: list[int]) -> list[int]:
+    child_genotype = parent_genotype.copy()
 
-print(child_genotype)
+    # Minimum values for each attribute
+    minimums = [MIN_HP, MIN_ATTACK, MIN_DEFENSE, MIN_SPEED]
+
+    # Choose two different attributes
+    source, target = random.sample(range(4), 2)
+
+    # Calculate how many points can be transferred
+    available_points = child_genotype[source] - minimums[source]
+
+    if available_points > 0:
+        max_mutation = min(5, available_points)
+
+        mutation_points = random.randint(1, max_mutation)
+
+        child_genotype[source] -= mutation_points
+        child_genotype[target] += mutation_points
+
+    print(f"Parent: {parent_genotype}")
+    print(f"Child:  {child_genotype}")
+
+    # test radioactivity
+
+    assert sum(child_genotype) == 200
+    assert all(gene >= minimum for gene, minimum in zip(child_genotype, minimums))
+
+    # return mutation
+    return child_genotype
+
+child_genotype = mutate(parent_genotype)
