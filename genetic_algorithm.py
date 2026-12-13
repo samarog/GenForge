@@ -32,7 +32,12 @@ def gene_generator() -> list[int]:
 
     return [hp, attack, defense, speed]
 
-if __name__ == "__main__":
-    print(gene_generator())
-    print(gene_generator())
-    print(gene_generator())
+# populator
+
+def population_generator(size: int) -> list[list[int]] | None:
+    population = []
+
+    for i in range(size):
+        population.append(gene_generator())
+
+    return population
