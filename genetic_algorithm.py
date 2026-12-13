@@ -96,7 +96,7 @@ def evaluate_population(population: list[list[int]]) -> list[tuple]:
     evaluator = Fitness()
 
     for genes, hero in zip(population, heroes):
-        gojira = Monster("Gojira", 100, 50, 30, 20)
+        gojira = Monster("Gojira", 75, 60, 40, 25)
 
         battle = Battle(hero, gojira)
         winner = battle.simulate_battle(verbose=False)
@@ -234,7 +234,7 @@ if __name__ == "__main__":
     population = batch_generator(POPULATION_SIZE)
 
     # Evolution: G0 to G50
-    for generation in range(51):
+    for generation in range(26):
 
         # Evaluate current generation
         results = evaluate_population(population)
@@ -245,14 +245,18 @@ if __name__ == "__main__":
         # Calculate genetic diversity
         unique_genotypes = len(set(tuple(genes) for genes in population))
 
+        # Calculate average fitness
+        average_fitness = sum(result[2] for result in results) / len(results)
+
         print(
             f"G{generation:02d} | "
             f"Best: {best[0]} | "
             f"Genes: {best[1]} | "
             f"Fitness: {best[2]:.4f} | "
+            f"Average: {average_fitness:.4f} | "
             f"Unique: {unique_genotypes}/{POPULATION_SIZE}"
         )
 
         # Create next generation (except after G50)
-        if generation < 50:
+        if generation < 25:
             population = next_generation(results)

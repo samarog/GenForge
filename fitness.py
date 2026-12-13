@@ -31,6 +31,11 @@ class Fitness:
         # if victory: fitness based on turns and remaining HP
         hp_ratio = hero_remaining_hp / hero_initial_hp
 
-        fitness = (0.5 + (0.5 / turns) + (0.5 * hp_ratio) / (turns * (turns + 1)))
+        fitness = (
+                0.5                         # Base score for winning the battle
+                + (0.5 / turns)             # Reward faster victories (fewer turns = higher fitness)
+                - (0.5 * (1 - hp_ratio))    # Calculate the penalty based on HP lost
+                / (turns * (turns + 1))     # Reduce the HP penalty according to battle duration
+        )
 
         return fitness
