@@ -159,3 +159,18 @@ for hero in elite:
     next_population.append(genes)
 
 print(f"Next population: {len(next_population)} heroes")
+
+# Fill the next generation
+while len(next_population) < 30:
+    parent = tournament_selection(results)
+    child_genotype = mutate(parent[1])
+    next_population.append(child_genotype)
+
+print(f"Next generation: {len(next_population)} heroes")
+
+
+# test mutation
+assert len(next_population) == 30
+
+print(f"Generation 1: {len(population)} heroes")
+print(f"Generation 2: {len(next_population)} heroes")
