@@ -8,7 +8,7 @@ class Hero(Character):
         return "Hero"
 
     def __str__(self):
-        return f"the instance attributes of Hero are: {self.name} for name, {self.hp} for HP left, {self.attack} for attack and {self.defense} for defense."
+        return f"> {self.name} | HP: {self.hp}, Attack: {self.attack}, Defense: {self.defense}, Speed: {self.speed}"
 
 # run
 if __name__ == "__main__":

@@ -1,8 +1,13 @@
 # Genotype Generator
 import random
+from FantasyNameGenerator.DnD import Halfling
+from hero import Hero
 
 # Rules
 MIN_HP: int = 50
+MIN_ATTACK: int = 1
+MIN_DEFENSE: int = 1
+MIN_SPEED: int = 1
 
 def gene_generator() -> list[int]:
     """
@@ -26,18 +31,30 @@ def gene_generator() -> list[int]:
 
     # Genes
     hp = first_strip + MIN_HP
-    attack = second_strip + 1
-    defense = third_strip + 1
-    speed = fourth_strip + 1
+    attack = second_strip + MIN_ATTACK
+    defense = third_strip + MIN_DEFENSE
+    speed = fourth_strip + MIN_SPEED
 
     return [hp, attack, defense, speed]
 
 # populator
 
-def population_generator(size: int) -> list[list[int]] | None:
-    population = []
+def batch_generator(size: int) -> list[list[int]]:
+    batch = []
 
-    for i in range(size):
-        population.append(gene_generator())
+    for _ in range(size):
+        batch.append(gene_generator())
 
-    return population
+    return batch
+
+population = batch_generator(30)
+
+heroes = []
+
+for p in population:
+    name = Halfling.generate(Halfling.HalflingType.Male)
+    hero = Hero(name, *p)
+    heroes.append(hero)
+
+for h in heroes:
+    print(h)
