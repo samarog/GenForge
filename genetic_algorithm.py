@@ -31,3 +31,8 @@ def gene_generator() -> list[int]:
     speed = fourth_strip + 1
 
     return [hp, attack, defense, speed]
+
+if __name__ == "__main__":
+    print(gene_generator())
+    print(gene_generator())
+    print(gene_generator())
