@@ -268,3 +268,193 @@ Os ficheiros de testes foram preparados com comentários e *docstrings* **em ing
 4. Validar a comparação com pesquisa aleatória e consolidar a documentação final.
 
 **Estado global da intervenção de 14/12/2026:** **concluída e validada localmente; commit pendente**.
+
+
+## 14/12/2026 — Implementação e testes do módulo de exportação JSON
+
+**Responsável:** André, com assistência do ChatGPT  
+**Branch:** `20261214_AAL`  
+**Ambiente:** Python 3.13.17  
+**Estado:** Módulo desenvolvido e validado; integração no algoritmo genético pendente.
+
+### 1. Objetivo
+
+Desenvolver um módulo independente para exportar os resultados das experiências do algoritmo genético para ficheiros JSON.
+
+Esta funcionalidade permitirá conservar o histórico das gerações, analisar a evolução da fitness e utilizar posteriormente os dados na construção de gráficos e relatórios.
+
+### 2. Ficheiros desenvolvidos
+
+- `results_exporter.py` — Módulo responsável pela exportação dos resultados para JSON.
+- `tests/test_results_exporter.py` — Testes unitários de validação da exportação.
+
+### 3. Implementação
+
+Foi implementada a função `export_results()`, que recebe os resultados das gerações, os parâmetros da experiência e o caminho do ficheiro de destino.
+
+A função utiliza a biblioteca `json` para serializar os dados e `pathlib.Path` para gerir os caminhos e criar automaticamente os diretórios necessários.
+
+A exportação utiliza codificação UTF-8 e formatação indentada, permitindo preservar caracteres especiais e facilitar a leitura dos ficheiros.
+
+### 4. Testes realizados
+
+Foram implementados quatro testes unitários:
+
+1. `test_export_creates_valid_json` — Verifica a criação de um ficheiro JSON válido e a integridade dos dados.
+2. `test_export_creates_missing_directories` — Confirma a criação automática dos diretórios necessários.
+3. `test_export_preserves_unicode` — Verifica a preservação de caracteres Unicode.
+4. `test_export_supports_empty_results` — Valida a exportação de listas de resultados vazias.
+
+### 5. Resultados
+
+Foi executado o comando:
+
+`python -m unittest discover -s tests -p "test_*.py" -v`
+
+**Resultados confirmados:**
+
+| Componente | Testes aprovados |
+|---|---:|
+| Character | 9 |
+| Battle | 8 |
+| Fitness | 11 |
+| Genetic Algorithm | 11 |
+| Results Exporter | 4 |
+| **Total** | **43** |
+
+- Falhas: 0
+- Erros: 0
+- Tempo de execução: 0,026 segundos
+- Resultado final: OK
+
+### 6. Conceitos de Programação Avançada
+
+Esta implementação permite demonstrar:
+
+- Modularização de código Python;
+- Funções com parâmetros e valores de retorno;
+- Manipulação de listas e dicionários;
+- Leitura e escrita de ficheiros;
+- Serialização de dados em JSON;
+- Gestão de caminhos com `pathlib`;
+- Context managers com `with`;
+- Tratamento de caracteres Unicode;
+- Testes unitários com `unittest`.
+
+### 7. Conclusão
+
+O módulo de exportação foi desenvolvido e validado através de testes automáticos.
+
+A sua implementação independente permite reutilizar a funcionalidade sem modificar as regras do sistema de combate ou o cálculo da fitness.
+
+A integração com o ciclo de evolução genética será realizada numa etapa posterior.
+
+
+## 14/12/2026 — Integração e validação da exportação JSON no algoritmo genético
+
+**Responsável:** André, com assistência do ChatGPT  
+**Branch:** `20261214_AAL`  
+**Ficheiros envolvidos:** `genetic_algorithm.py`, `results_exporter.py` e `tests/test_results_exporter.py`  
+**Ambiente:** Python 3.13.17
+
+### 1. Objetivo
+
+Integrar o módulo de exportação JSON no ciclo principal do algoritmo genético, permitindo guardar os resultados de todas as gerações para posterior análise estatística e representação gráfica.
+
+### 2. Implementação
+
+Foi acrescentada ao ficheiro `genetic_algorithm.py` a lista `generation_history`, responsável por armazenar as estatísticas produzidas durante a evolução genética.
+
+Para cada geração são registados:
+
+- Número da geração;
+- Nome do melhor herói;
+- Genótipo do melhor indivíduo;
+- Melhor valor de fitness;
+- Fitness média da população;
+- Número de genótipos distintos;
+- Dimensão da população.
+
+Após a conclusão da evolução, os resultados são exportados através da função `export_results()`, implementada no módulo independente `results_exporter.py`.
+
+O ficheiro gerado é `results/genforge_experiment.json`.
+
+### 3. Problema identificado e correção
+
+Durante a primeira integração, verificou-se que a função `export_results()` estava posicionada dentro do ciclo `for` responsável pela evolução das populações.
+
+Consequentemente, o programa realizava 51 operações de exportação, reescrevendo repetidamente o mesmo ficheiro.
+
+Para resolver o problema, o bloco de exportação foi deslocado para fora do ciclo, mantendo-se dentro do bloco principal de execução.
+
+Esta alteração permitiu executar a exportação apenas uma vez, depois da geração G50.
+
+Não foram modificadas as funções de geração, seleção, mutação, elitismo ou cálculo de fitness.
+
+### 4. Validação da implementação
+
+Após a correção, o programa foi executado através do comando:
+
+`python genetic_algorithm.py`
+
+A execução apresentou as gerações G00 a G50 e apenas uma mensagem de exportação, no final.
+
+Foi posteriormente executada a bateria completa de testes:
+
+`python -m unittest discover -s tests -p "test_*.py" -v`
+
+**Resultados confirmados:**
+
+| Componente | Testes aprovados |
+|---|---:|
+| Character | 9 |
+| Battle | 8 |
+| Fitness | 11 |
+| Genetic Algorithm | 11 |
+| Results Exporter | 4 |
+| **Total** | **43** |
+
+**Falhas:** 0  
+**Erros:** 0  
+**Tempo de execução:** 0,032 segundos  
+**Resultado final:** OK
+
+### 5. Resultados da experiência
+
+Na execução realizada após a correção, foram obtidos os seguintes resultados:
+
+| Indicador | Resultado |
+|---|---|
+| População | 30 indivíduos |
+| Gerações avaliadas | 51 |
+| Melhor fitness inicial | 0,7114 |
+| Melhor fitness final | 0,7283 |
+| Fitness média inicial | 0,2105 |
+| Fitness média final | 0,6842 |
+| Geração da melhor solução | G13 |
+| Melhor genótipo | [50, 78, 47, 25] |
+| Diversidade na geração final | 27/30 |
+
+A melhor fitness aumentou durante as primeiras gerações e estabilizou na geração 13.
+
+A fitness média apresentou uma melhoria global, embora com oscilações entre gerações.
+
+Estes resultados correspondem a uma execução específica, sem semente aleatória fixa, e não devem ser interpretados como resultados estatísticos definitivos.
+
+### 6. Conceitos de Programação Avançada
+
+Esta intervenção demonstra a utilização de estruturas de dados, ciclos, funções, modularização, serialização JSON, leitura e escrita de ficheiros e testes automáticos.
+
+A integração também permite preparar a análise quantitativa do comportamento do algoritmo genético.
+
+### 7. Conclusão
+
+A integração da exportação JSON foi executada com sucesso.
+
+O algoritmo passou a guardar as estatísticas das gerações num ficheiro estruturado, permitindo a sua posterior utilização em análises e representações gráficas.
+
+A correção da indentação eliminou as exportações repetidas e manteve o funcionamento anteriormente validado pelos testes unitários.
+
+A verificação final da sequência completa de gerações no JSON gerado após esta correção será registada separadamente.
+
+**Estado:** Implementação funcional e testes aprovados.
