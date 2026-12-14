@@ -1,0 +1,735 @@
+{
+  "project": "GenForge",
+  "parameters": {
+    "population_size": 30,
+    "generations": 51,
+    "elite_size": 2,
+    "max_mutation": 15,
+    "opponent": {
+      "name": "Gojira",
+      "genotype": [
+        75,
+        60,
+        40,
+        25
+      ]
+    },
+    "random_seed": null
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "best_hero": "Sannan",
+      "best_genotype": [
+        54,
+        84,
+        35,
+        27
+      ],
+      "best_fitness": 0.7114197530864198,
+      "average_fitness": 0.21052152358929277,
+      "unique_genotypes": 30,
+      "population_size": 30
+    },
+    {
+      "generation": 1,
+      "best_hero": "Linras",
+      "best_genotype": [
+        54,
+        84,
+        35,
+        27
+      ],
+      "best_fitness": 0.7114197530864198,
+      "average_fitness": 0.3008910055425088,
+      "unique_genotypes": 30,
+      "population_size": 30
+    },
+    {
+      "generation": 2,
+      "best_hero": "Xodal",
+      "best_genotype": [
+        54,
+        78,
+        50,
+        18
+      ],
+      "best_fitness": 0.712962962962963,
+      "average_fitness": 0.45752229415104245,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 3,
+      "best_hero": "Barner",
+      "best_genotype": [
+        54,
+        78,
+        50,
+        18
+      ],
+      "best_fitness": 0.712962962962963,
+      "average_fitness": 0.5828641508876653,
+      "unique_genotypes": 30,
+      "population_size": 30
+    },
+    {
+      "generation": 4,
+      "best_hero": "Osmin",
+      "best_genotype": [
+        50,
+        84,
+        39,
+        27
+      ],
+      "best_fitness": 0.715,
+      "average_fitness": 0.6697666091147894,
+      "unique_genotypes": 28,
+      "population_size": 30
+    },
+    {
+      "generation": 5,
+      "best_hero": "Falret",
+      "best_genotype": [
+        54,
+        78,
+        41,
+        27
+      ],
+      "best_fitness": 0.720679012345679,
+      "average_fitness": 0.6707870567054194,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 6,
+      "best_hero": "Xanmo",
+      "best_genotype": [
+        54,
+        78,
+        41,
+        27
+      ],
+      "best_fitness": 0.720679012345679,
+      "average_fitness": 0.6945106251737659,
+      "unique_genotypes": 30,
+      "population_size": 30
+    },
+    {
+      "generation": 7,
+      "best_hero": "Joner",
+      "best_genotype": [
+        54,
+        78,
+        43,
+        25
+      ],
+      "best_fitness": 0.7237654320987654,
+      "average_fitness": 0.7024258192532525,
+      "unique_genotypes": 30,
+      "population_size": 30
+    },
+    {
+      "generation": 8,
+      "best_hero": "Wennan",
+      "best_genotype": [
+        51,
+        78,
+        46,
+        25
+      ],
+      "best_fitness": 0.7271241830065359,
+      "average_fitness": 0.7043559278203798,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 9,
+      "best_hero": "Rivon",
+      "best_genotype": [
+        51,
+        78,
+        46,
+        25
+      ],
+      "best_fitness": 0.7271241830065359,
+      "average_fitness": 0.6832966931843998,
+      "unique_genotypes": 28,
+      "population_size": 30
+    },
+    {
+      "generation": 10,
+      "best_hero": "Belnan",
+      "best_genotype": [
+        51,
+        78,
+        46,
+        25
+      ],
+      "best_fitness": 0.7271241830065359,
+      "average_fitness": 0.6930829418821944,
+      "unique_genotypes": 23,
+      "population_size": 30
+    },
+    {
+      "generation": 11,
+      "best_hero": "Janbul",
+      "best_genotype": [
+        51,
+        78,
+        46,
+        25
+      ],
+      "best_fitness": 0.7271241830065359,
+      "average_fitness": 0.7027445160892021,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 12,
+      "best_hero": "Dandon",
+      "best_genotype": [
+        51,
+        78,
+        46,
+        25
+      ],
+      "best_fitness": 0.7271241830065359,
+      "average_fitness": 0.6983309765150538,
+      "unique_genotypes": 24,
+      "population_size": 30
+    },
+    {
+      "generation": 13,
+      "best_hero": "Zalvon",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6983439121868622,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 14,
+      "best_hero": "Vinver",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6985247872222229,
+      "unique_genotypes": 30,
+      "population_size": 30
+    },
+    {
+      "generation": 15,
+      "best_hero": "Quoster",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6859253801457136,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 16,
+      "best_hero": "Pimzu",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6904031893108242,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 17,
+      "best_hero": "Kaslan",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6810673700421217,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 18,
+      "best_hero": "Finyver",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6937765079469209,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 19,
+      "best_hero": "Yenwan",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6908913949974649,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 20,
+      "best_hero": "Falner",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.7020618169978281,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 21,
+      "best_hero": "Arrin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6924147237753797,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 22,
+      "best_hero": "Tevon",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6772135225491566,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 23,
+      "best_hero": "Beltran",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.7026409151000159,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 24,
+      "best_hero": "Gotran",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6980078140008029,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 25,
+      "best_hero": "Merrin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.689966865073229,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 26,
+      "best_hero": "Zalfire",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6883131973972414,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 27,
+      "best_hero": "Wildal",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6725577370417394,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 28,
+      "best_hero": "Sharser",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6858035972142705,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 29,
+      "best_hero": "Jankas",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.7029600662558823,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 30,
+      "best_hero": "Normo",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6863694784322614,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 31,
+      "best_hero": "Panzu",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.700157147146665,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 32,
+      "best_hero": "Jorin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6883891965660823,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 33,
+      "best_hero": "Marhorn",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6994144473615198,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 34,
+      "best_hero": "Ossire",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6846560983402111,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 35,
+      "best_hero": "Pangin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6853570392952774,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 36,
+      "best_hero": "Halbul",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6983276466154739,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 37,
+      "best_hero": "Yenser",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6946139908211483,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 38,
+      "best_hero": "Latran",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.7027593646747818,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 39,
+      "best_hero": "Permin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6954934312354873,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 40,
+      "best_hero": "Garfire",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6633920669823744,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 41,
+      "best_hero": "Falnad",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6925192784741265,
+      "unique_genotypes": 25,
+      "population_size": 30
+    },
+    {
+      "generation": 42,
+      "best_hero": "Gofer",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6807776664109753,
+      "unique_genotypes": 26,
+      "population_size": 30
+    },
+    {
+      "generation": 43,
+      "best_hero": "Flynlos",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6987069257403516,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 44,
+      "best_hero": "Valbin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6891083616612057,
+      "unique_genotypes": 28,
+      "population_size": 30
+    },
+    {
+      "generation": 45,
+      "best_hero": "Danvias",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6806697168801882,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 46,
+      "best_hero": "Joorin",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6621484754240465,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 47,
+      "best_hero": "Jovon",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6728401232675691,
+      "unique_genotypes": 27,
+      "population_size": 30
+    },
+    {
+      "generation": 48,
+      "best_hero": "Ulrich",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6779815578075067,
+      "unique_genotypes": 29,
+      "population_size": 30
+    },
+    {
+      "generation": 49,
+      "best_hero": "Wenhorn",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6884240415513199,
+      "unique_genotypes": 28,
+      "population_size": 30
+    },
+    {
+      "generation": 50,
+      "best_hero": "Gardak",
+      "best_genotype": [
+        50,
+        78,
+        47,
+        25
+      ],
+      "best_fitness": 0.7283333333333333,
+      "average_fitness": 0.6841518229980296,
+      "unique_genotypes": 27,
+      "population_size": 30
+    }
+  ]
+}

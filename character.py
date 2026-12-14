@@ -40,7 +40,9 @@ class Character(ABC):
         if self.hp <= 0:
             self.hp = 0
 
-    def attack_target(self, target: Character, multiplier: float = 1) -> None:
+    # Utiliza uma forward reference para permitir a anotação
+    # da própria classe Character em versões anteriores ao Python 3.14.
+    def attack_target(self, target: "Character", multiplier: float = 1) -> None:
         if not self.is_alive or not target.is_alive:
             return
 

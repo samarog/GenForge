@@ -5,6 +5,8 @@ from hero import Hero
 from monster import Monster
 from battle import Battle
 from fitness import Fitness
+# Import the JSON exporter to save genetic algorithm results.
+from results_exporter import export_results
 
 
 # Constants
@@ -194,6 +196,7 @@ def mutate(parent_genotype: list[int]) -> list[int]:
 
     return child_genotype
 
+
 def next_generation(results: list[tuple]) -> list[list[int]]:
     """
     Generate the next population using elitism and tournament selection.
@@ -233,6 +236,10 @@ GENERATIONS = 50
 
 if __name__ == "__main__":
 
+    # Store statistics from each evaluated generation.
+    # These records will be exported to JSON after the simulation.
+    generation_history = []
+
     # Initial population (G0)
     population = batch_generator(POPULATION_SIZE)
 
@@ -259,6 +266,39 @@ if __name__ == "__main__":
             f"Unique: {unique_genotypes}/{POPULATION_SIZE}"
         )
 
+        # Save the statistics of the current generation.
+        # A copy of the best genotype prevents accidental modifications.
+        generation_history.append({
+            "generation": generation,
+            "best_hero": best[0],
+            "best_genotype": best[1].copy(),
+            "best_fitness": best[2],
+            "average_fitness": average_fitness,
+            "unique_genotypes": unique_genotypes,
+            "population_size": len(population)
+        })
+
         # Create next generation (except after G50)
         if generation < GENERATIONS:
             population = next_generation(results)
+
+    # Export all evaluated generations after the evolution is complete.
+    # The exporter creates the results directory when necessary.
+    output_path = export_results(
+        generations=generation_history,
+        parameters={
+            "population_size": POPULATION_SIZE,
+            "generations": GENERATIONS + 1,
+            "elite_size": ELITE_SIZE,
+            "max_mutation": MAX_MUTATION,
+            "opponent": {
+                "name": "Gojira",
+                "genotype": [75, 60, 40, 25]
+            },
+            "random_seed": None
+        },
+        output_path="results/genforge_experiment.json"
+    )
+
+    # Display the location of the exported JSON file.
+    print(f"Results exported to: {output_path}")
