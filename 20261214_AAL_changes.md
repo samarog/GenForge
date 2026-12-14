@@ -458,3 +458,197 @@ A correção da indentação eliminou as exportações repetidas e manteve o fun
 A verificação final da sequência completa de gerações no JSON gerado após esta correção será registada separadamente.
 
 **Estado:** Implementação funcional e testes aprovados.
+
+
+
+## 14/12/2026 — Implementação e validação da visualização gráfica dos resultados
+
+**Responsável:** André, com assistência do ChatGPT  
+**Branch:** `20261214_AAL`  
+**Ambiente:** Python 3.13.17  
+**Biblioteca:** Matplotlib 3.11.2  
+**Estado:** Implementação concluída; análise visual dos gráficos pendente.
+
+### 1. Objetivo
+
+Desenvolver um módulo independente para representar graficamente os resultados obtidos durante a execução do algoritmo genético.
+
+Esta funcionalidade pretende facilitar a análise da evolução da fitness, da diversidade genética e da distribuição dos atributos das personagens ao longo das gerações.
+
+### 2. Ficheiros desenvolvidos
+
+- `results_visualizer.py` — Módulo responsável pela leitura dos resultados em JSON e pela geração dos gráficos.
+- `tests/test_results_visualizer.py` — Módulo de testes unitários para validar a leitura dos dados e a criação dos ficheiros gráficos.
+
+### 3. Implementação
+
+Foi utilizada a biblioteca Matplotlib para produzir três representações gráficas independentes.
+
+**Gráfico 1 — Evolução da fitness**
+
+Representa a melhor fitness e a fitness média da população em cada geração.
+
+Permite identificar períodos de melhoria, oscilações e possíveis situações de estagnação.
+
+**Gráfico 2 — Diversidade genética**
+
+Representa o número de genótipos distintos existentes em cada geração.
+
+Permite analisar a diversidade da população durante o processo evolutivo.
+
+**Gráfico 3 — Evolução dos atributos**
+
+Apresenta a evolução dos quatro atributos do melhor indivíduo: HP, ataque, defesa e velocidade.
+
+Permite observar alterações na distribuição dos 200 pontos ao longo das gerações.
+
+### 4. Testes unitários
+
+Foram implementados sete testes para validar:
+
+1. Rejeição de experiências sem gerações.
+2. Criação dos três ficheiros PNG.
+3. Preservação do conteúdo original do JSON.
+4. Rejeição de JSON malformado.
+5. Leitura correta dos registos das gerações.
+6. Tratamento de ficheiros JSON inexistentes.
+7. Validação da presença das métricas obrigatórias.
+
+Os sete testes foram executados com sucesso.
+
+### 5. Validação
+
+Foi inicialmente confirmada a integridade da sequência de gerações armazenada no JSON.
+
+**Resultado:** 51 gerações, de G0 a G50.
+
+Foi posteriormente executada a bateria completa de testes:
+
+`python -m unittest discover -s tests -p "test_*.py" -v`
+
+**Resultados obtidos:**
+
+| Componente | Testes aprovados |
+|---|---:|
+| Character | 9 |
+| Battle | 8 |
+| Fitness | 11 |
+| Genetic Algorithm | 11 |
+| Results Exporter | 4 |
+| Results Visualizer | 7 |
+| **Total** | **
+
+
+## 14/12/2026 — Análise experimental dos resultados e validação dos gráficos
+
+**Responsável:** André, com assistência do ChatGPT  
+**Branch:** `20261214_AAL`  
+**Estado:** Análise concluída para uma execução experimental.
+
+### 1. Objetivo
+
+Analisar os resultados produzidos pelo algoritmo genético do GenForge, utilizando os dados armazenados em JSON e os três gráficos gerados pelo módulo `results_visualizer.py`.
+
+A análise pretende avaliar a evolução da fitness, a diversidade genética e as alterações na distribuição dos atributos das personagens.
+
+### 2. Dados da experiência
+
+A experiência utilizou uma população de 30 indivíduos, avaliados ao longo de 51 gerações, numeradas de G00 a G50.
+
+O algoritmo preservou dois indivíduos de elite por geração e utilizou uma mutação máxima de 15 pontos.
+
+O adversário utilizado foi o monstro Gojira, com o genótipo `[75, 60, 40, 25]`.
+
+Não foi definida uma semente aleatória fixa.
+
+### 3. Análise da evolução da fitness
+
+O gráfico `fitness_evolution.png` apresenta a melhor fitness e a fitness média da população ao longo das gerações.
+
+A melhor fitness passou de 0,7114 na geração inicial para 0,7283 na geração final, correspondendo a uma melhoria relativa de aproximadamente 2,38%.
+
+A fitness média apresentou uma evolução mais acentuada, aumentando de 0,2105 para 0,6842.
+
+A melhoria da fitness média ocorreu sobretudo nas primeiras gerações, tendo atingido o valor máximo de aproximadamente 0,7044 na geração G08.
+
+A melhor fitness global foi encontrada pela primeira vez na geração G13. A partir desse momento, não se observaram novas melhorias desse indicador.
+
+A preservação da melhor fitness ao longo das gerações é compatível com o mecanismo de elitismo implementado.
+
+A estagnação observada não permite concluir que tenha sido encontrado o ótimo global.
+
+### 4. Análise da diversidade genética
+
+O gráfico `genetic_diversity.png` apresenta o número de genótipos distintos em cada geração.
+
+A diversidade variou entre 23 e 30 genótipos distintos, com uma média aproximada de 27,06.
+
+Na geração final, foram identificados 27 genótipos diferentes entre os 30 indivíduos da população, correspondendo a 90% de diversidade.
+
+Apesar de a melhor fitness ter estabilizado na geração G13, a diversidade genética manteve-se relativamente elevada.
+
+Este resultado sugere que o processo evolutivo continuou a gerar diferentes combinações de atributos, sem produzir melhorias adicionais da melhor solução.
+
+A diversidade genética deve ser distinguida da diversidade de desempenho, uma vez que genótipos diferentes podem produzir valores de fitness semelhantes.
+
+### 5. Análise da evolução dos atributos
+
+O gráfico `best_attributes.png` representa a distribuição dos atributos do melhor genótipo de cada geração.
+
+A melhor configuração encontrada foi:
+
+| Atributo | Pontos |
+|---|---:|
+| HP | 50 |
+| Ataque | 78 |
+| Defesa | 47 |
+| Velocidade | 25 |
+| Total | 200 |
+
+Esta configuração surgiu pela primeira vez na geração G13 e manteve-se como a melhor solução identificada até G50.
+
+A solução apresenta o valor mínimo permitido de HP, uma maior concentração de pontos no ataque e uma distribuição intermédia entre defesa e velocidade.
+
+Os resultados referem-se especificamente ao adversário Gojira e não demonstram que esta configuração seja a melhor para outros adversários ou condições de combate.
+
+Foi igualmente observado que diferentes nomes de personagens podem estar associados ao mesmo genótipo, devido à geração aleatória de nomes durante a avaliação.
+
+Por este motivo, a análise evolutiva utiliza os atributos genéticos como identificadores da configuração, em vez dos nomes.
+
+### 6. Validação dos dados
+
+O ficheiro `genforge_experiment.json` foi analisado para verificar a coerência dos resultados.
+
+Foram confirmados:
+
+- 51 registos de gerações, numerados sequencialmente de G00 a G50;
+- População de 30 indivíduos em todos os registos;
+- Genótipos dos melhores indivíduos com exatamente 200 pontos;
+- Respeito pelos valores mínimos dos atributos;
+- Evolução não decrescente da melhor fitness;
+- Existência de sete configurações distintas entre os melhores genótipos registados;
+- Preservação do melhor genótipo entre G13 e G50.
+
+Os valores armazenados no JSON são coerentes com as representações gráficas produzidas.
+
+### 7. Limitações identificadas
+
+A análise corresponde a uma única execução do algoritmo genético.
+
+Como não foi utilizada uma semente aleatória fixa, os resultados não são diretamente reprodutíveis a partir dos parâmetros registados.
+
+Também não foram realizados, nesta etapa, estudos estatísticos com múltiplas execuções independentes.
+
+A estagnação da melhor fitness não demonstra, por si só, convergência para uma solução globalmente ótima.
+
+Para uma avaliação mais rigorosa, recomenda-se a realização de experiências repetidas com sementes controladas e a comparação com estratégias de referência, como a procura aleatória.
+
+### 8. Conclusão
+
+Os resultados demonstram que o algoritmo genético conseguiu melhorar a qualidade média da população e preservar as melhores soluções encontradas.
+
+A evolução da melhor fitness estabilizou na geração G13, enquanto a diversidade genética se manteve relativamente elevada até ao final da experiência.
+
+A análise confirma a utilidade da exportação JSON e da visualização gráfica para estudar o comportamento do algoritmo.
+
+Os resultados obtidos constituem evidências experimentais de uma execução, devendo ser complementados com experiências adicionais para permitir conclusões mais generalizáveis.
