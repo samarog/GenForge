@@ -17,17 +17,23 @@ class Character(ABC):
 # end constructor
 
 # constructor helpers
-
     def validate_attributes(self):
+        attributes = [self.hp, self.attack, self.defense, self.speed]
+
+        # Validate attribute types
+        if not all(type(attribute) is int for attribute in attributes):
+            raise TypeError("Invalid character attributes. All attributes must be integers.")
+
+        # Validate attribute values
         validations = [
-            lambda: self.hp > 0,
+            lambda: attributes[0] > 0,
             lambda: self.speed > 0,
             lambda: self.attack > 0,
             lambda: self.defense > 0,
             lambda: self.hp + self.attack + self.defense + self.speed == 200
         ]
 
-        if not all(carrot() for carrot in validations):
+        if not all(validation() for validation in validations):
             raise ValueError("Invalid character attributes. Please review your character attributes.")
 
 # end constructor helpers
