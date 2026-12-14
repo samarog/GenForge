@@ -9,13 +9,14 @@ class Battle:
         self.monster = monster
         self.hero_initial_hp = hero.hp
         self.monster_initial_hp = monster.hp
-        self.turn = 1
+        self.turn = 0
 
     def simulate_battle(self, verbose=False):
         if not self.hero.is_alive or not self.monster.is_alive:
             return
 
         while self.hero.is_alive and self.monster.is_alive:
+            self.turn += 1
 
             if self.hero.speed >= self.monster.speed:
                 self.hero.attack_target(self.monster)
@@ -43,8 +44,6 @@ class Battle:
                 print(f"{self.hero.name} has currently {self.hero.hp} HP.")
                 print(f"{self.monster.name} has currently {self.monster.hp} HP.")
                 print()
-
-            self.turn += 1
 
         # ...... and the winner is:
         if self.hero.is_alive:

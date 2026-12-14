@@ -15,6 +15,7 @@ MIN_SPEED: int = 1
 
 POPULATION_SIZE: int = 30
 ELITE_SIZE: int = 2
+MAX_MUTATION: int = 15
 
 
 # Gene Engine
@@ -152,7 +153,7 @@ def mutate(parent_genotype: list[int]) -> list[int]:
     Create a descendant by applying a random genetic mutation.
 
     Copies the parent's genotype and attempts to transfer
-    between 1 and 5 points between two different attributes.
+    1 to MAX_MUTATION points from one attribute to another.
 
     Mutations preserve the total of 200 points and respect
     the minimum attribute values. If the selected source
@@ -177,7 +178,7 @@ def mutate(parent_genotype: list[int]) -> list[int]:
     available_points = child_genotype[source] - minimums[source]
 
     if available_points > 0:
-        max_mutation = min(5, available_points)
+        max_mutation = min(MAX_MUTATION, available_points)
 
         mutation_points = random.randint(1, max_mutation)
 
@@ -228,14 +229,15 @@ def next_generation(results: list[tuple]) -> list[list[int]]:
 # ##############################
 # MAIN EXECUTION
 
+GENERATIONS = 50
+
 if __name__ == "__main__":
 
     # Initial population (G0)
     population = batch_generator(POPULATION_SIZE)
 
     # Evolution: G0 to G50
-    for generation in range(26):
-
+    for generation in range(GENERATIONS + 1):
         # Evaluate current generation
         results = evaluate_population(population)
 
@@ -258,5 +260,5 @@ if __name__ == "__main__":
         )
 
         # Create next generation (except after G50)
-        if generation < 25:
+        if generation < GENERATIONS:
             population = next_generation(results)
