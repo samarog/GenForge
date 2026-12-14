@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from results_exporter import export_results
-from results_visualizer import generate_charts, load_generations
+from genforge.results_exporter import export_results
+from genforge.results_visualizer import generate_charts, load_generations
 
 
 class TestResultsVisualizer(unittest.TestCase):

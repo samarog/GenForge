@@ -1,12 +1,10 @@
 # Genotype Generator
 import random
 from FantasyNameGenerator.DnD import Halfling
-from hero import Hero
-from monster import Monster
-from battle import Battle
-from fitness import Fitness
-# Import the JSON exporter to save genetic algorithm results.
-from results_exporter import export_results
+from .hero import Hero
+from .monster import Monster
+from .battle import Battle
+from .fitness import Fitness
 
 
 # Constants
@@ -18,6 +16,7 @@ MIN_SPEED: int = 1
 POPULATION_SIZE: int = 30
 ELITE_SIZE: int = 2
 MAX_MUTATION: int = 15
+GENERATIONS = 50
 
 
 # Gene Engine
@@ -228,77 +227,3 @@ def next_generation(results: list[tuple]) -> list[list[int]]:
         next_population.append(child_genotype)
 
     return next_population
-
-# ##############################
-# MAIN EXECUTION
-
-GENERATIONS = 50
-
-if __name__ == "__main__":
-
-    # Store statistics from each evaluated generation.
-    # These records will be exported to JSON after the simulation.
-    generation_history = []
-
-    # Initial population (G0)
-    population = batch_generator(POPULATION_SIZE)
-
-    # Evolution: G0 to G50
-    for generation in range(GENERATIONS + 1):
-        # Evaluate current generation
-        results = evaluate_population(population)
-
-        # Find best individual
-        best = max(results, key=lambda result: result[2])
-
-        # Calculate genetic diversity
-        unique_genotypes = len(set(tuple(genes) for genes in population))
-
-        # Calculate average fitness
-        average_fitness = sum(result[2] for result in results) / len(results)
-
-        print(
-            f"G{generation:02d} | "
-            f"Best: {best[0]} | "
-            f"Genes: {best[1]} | "
-            f"Fitness: {best[2]:.4f} | "
-            f"Average: {average_fitness:.4f} | "
-            f"Unique: {unique_genotypes}/{POPULATION_SIZE}"
-        )
-
-        # Save the statistics of the current generation.
-        # A copy of the best genotype prevents accidental modifications.
-        generation_history.append({
-            "generation": generation,
-            "best_hero": best[0],
-            "best_genotype": best[1].copy(),
-            "best_fitness": best[2],
-            "average_fitness": average_fitness,
-            "unique_genotypes": unique_genotypes,
-            "population_size": len(population)
-        })
-
-        # Create next generation (except after G50)
-        if generation < GENERATIONS:
-            population = next_generation(results)
-
-    # Export all evaluated generations after the evolution is complete.
-    # The exporter creates the results directory when necessary.
-    output_path = export_results(
-        generations=generation_history,
-        parameters={
-            "population_size": POPULATION_SIZE,
-            "generations": GENERATIONS + 1,
-            "elite_size": ELITE_SIZE,
-            "max_mutation": MAX_MUTATION,
-            "opponent": {
-                "name": "Gojira",
-                "genotype": [75, 60, 40, 25]
-            },
-            "random_seed": None
-        },
-        output_path="results/genforge_experiment.json"
-    )
-
-    # Display the location of the exported JSON file.
-    print(f"Results exported to: {output_path}")

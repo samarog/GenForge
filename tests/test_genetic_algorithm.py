@@ -26,7 +26,7 @@ from unittest.mock import patch
 
 # Import the project module under a short alias.
 # The tests exercise its public functions and configuration values.
-import genetic_algorithm as ga
+from genforge import genetic_algorithm as ga
 
 
 # ============================================================

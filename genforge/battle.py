@@ -1,7 +1,7 @@
 # Simulator Class: Battle
 
-from hero import Hero
-from monster import Monster
+from .hero import Hero
+from .monster import Monster
 
 class Battle:
     def __init__(self, hero: Hero, monster: Monster):

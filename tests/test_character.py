@@ -13,9 +13,9 @@
 import unittest
 
 # Import the abstract base class and its subclasses.
-from character import Character
-from hero import Hero
-from monster import Monster
+from genforge.character import Character
+from genforge.hero import Hero
+from genforge.monster import Monster
 
 
 class TestCharacter(unittest.TestCase):

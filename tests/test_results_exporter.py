@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from results_exporter import export_results
+from genforge.results_exporter import export_results
 
 
 class TestResultsExporter(unittest.TestCase):

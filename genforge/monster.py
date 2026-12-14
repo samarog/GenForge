@@ -1,6 +1,6 @@
 # Class: Monster
 
-from character import Character
+from .character import Character
 
 class Monster(Character):
 

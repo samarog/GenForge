@@ -15,7 +15,7 @@
 import unittest
 
 # Import the class responsible for evaluating battle performance.
-from fitness import Fitness
+from genforge.fitness import Fitness
 
 
 class TestFitness(unittest.TestCase):

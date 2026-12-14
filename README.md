@@ -1,4 +1,4 @@
-﻿# GenForge
+# GenForge
 
 **Advanced Programming in Python · Completed academic project**
 
@@ -8,14 +8,28 @@ Each run evaluates 30 heroes across 51 populations, from G00 to G50. That adds u
 
 ## Run the project
 
-From the repository root, use Python 3.14 or newer with pip. The only direct external dependency generates hero names.
+From the repository root, install the package with Python 3.13 or newer.
 
 ```sh
-python -m pip install FantasyNameGenerator==0.0.6
-python genetic_algorithm.py
+python -m pip install -e .
+python -m genforge
 ```
 
-The program prints one line per generation. To save a run, use `python genetic_algorithm.py > run.txt`. The script sets no random seed, so results vary between runs.
+The program prints one line per generation and writes the generation history to
+`runs/genforge_experiment.json`. Each run replaces this local JSON file. The
+script sets no random seed, so results vary between runs.
+
+## Generate charts and run tests
+
+```sh
+python -m pip install -e ".[charts]"
+python -m genforge.results_visualizer
+python -m unittest discover -s tests -v
+```
+
+The visualizer reads the latest local run and writes three PNGs to
+`runs/charts/`. The [reference JSON](reference/genforge_experiment.json) and
+[reference charts](reference/charts/) are included with the project.
 
 ## Read the output
 
@@ -84,9 +98,9 @@ Every victory outranks every defeat. A faster win always outranks a slower win. 
 Run this example from the repository root to inspect the G50 build above. Pass `verbose=True` to print both characters' HP after each turn.
 
 ```python
-from battle import Battle
-from hero import Hero
-from monster import Monster
+from genforge.battle import Battle
+from genforge.hero import Hero
+from genforge.monster import Monster
 
 hero = Hero("Pimner", 50, 78, 47, 25)
 gojira = Monster("Gojira", 75, 60, 40, 25)
@@ -114,8 +128,14 @@ The results apply to this opponent. Speed thresholds help explain why small chan
 
 | File | Responsibility |
 | --- | --- |
-| [genetic_algorithm.py](genetic_algorithm.py) | Entry point, population generation, evaluation, selection, mutation and reporting |
-| [character.py](character.py) | Abstract character class, attribute validation, damage and survival |
-| [hero.py](hero.py) and [monster.py](monster.py) | Concrete character roles and display methods |
-| [battle.py](battle.py) | Turn order, attacks, fatigue and winner |
-| [fitness.py](fitness.py) | Battle outcome validation and scoring |
+| [genetic_algorithm.py](genforge/genetic_algorithm.py) | Population generation, evaluation, selection and mutation |
+| [character.py](genforge/character.py) | Abstract character class, attribute validation, damage and survival |
+| [hero.py](genforge/hero.py) and [monster.py](genforge/monster.py) | Concrete character roles and display methods |
+| [battle.py](genforge/battle.py) | Turn order, attacks, fatigue and winner |
+| [fitness.py](genforge/fitness.py) | Battle outcome validation and scoring |
+| [__main__.py](genforge/__main__.py) | Experiment execution, progress reporting and export |
+| [results_exporter.py](genforge/results_exporter.py) | JSON export |
+| [results_visualizer.py](genforge/results_visualizer.py) | Chart generation |
+
+See the [report](docs/report.md), [benchmark](docs/benchmark.md) and
+[historical validation log](docs/20261214_AAL_changes.md) for the academic deliverables.

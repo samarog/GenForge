@@ -7,6 +7,8 @@ existing genetic algorithm. Each figure is saved as a separate PNG file.
 import json
 from pathlib import Path
 
+from .results_exporter import DEFAULT_JSON_PATH
+
 # Use a non-interactive backend so charts can be generated without opening
 # windows, including in automated tests and headless environments.
 import matplotlib
@@ -162,8 +164,8 @@ def plot_attributes(generations: list[dict], output_path: str | Path) -> Path:
 
 
 def generate_charts(
-    json_path: str | Path = "results/genforge_experiment.json",
-    output_dir: str | Path = "results/charts",
+    json_path: str | Path = DEFAULT_JSON_PATH,
+    output_dir: str | Path = "runs/charts",
 ) -> dict[str, Path]:
     """Generate three separate PNG charts without modifying the source JSON.
 
@@ -187,8 +189,6 @@ def generate_charts(
 
 
 if __name__ == "__main__":
-    # Running this file directly generates charts from the default JSON path.
-    # It does not execute genetic_algorithm.py or overwrite the JSON file.
     created = generate_charts()
     for name, path in created.items():
         print(f"{name.title()} chart saved to: {path}")

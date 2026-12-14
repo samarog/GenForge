@@ -34,9 +34,9 @@ import io
 from contextlib import redirect_stdout
 
 # Import the classes required to create and simulate battles.
-from battle import Battle
-from hero import Hero
-from monster import Monster
+from genforge.battle import Battle
+from genforge.hero import Hero
+from genforge.monster import Monster
 
 
 # ============================================================

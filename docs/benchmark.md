@@ -1,4 +1,4 @@
-﻿# GenForge benchmarks
+# GenForge benchmarks
 
 **Changing Gojira changed which search method won.** The genetic algorithm (GA) found stronger heroes on average against Tank. Random search led against Classic and Assassin. In all three matchups, over 92% of the final GA population could beat Gojira.
 
@@ -135,14 +135,14 @@ G50  ███████████████████·  96.60%
 
 ## Reproduce the results
 
-Follow the [README setup](README.md#run-the-project), then run the Python below from the repository root in a fresh process. The overrides apply only during the benchmark. The script prints the three most frequent best builds (first discovered in a tie), then generation, mean best fitness, population mean fitness, population win percentage and perfect run count.
+Follow the [README setup](../README.md#run-the-project), then run the Python below from the repository root in a fresh process. The overrides apply only during the benchmark. The script prints the three most frequent best builds (first discovered in a tie), then generation, mean best fitness, population mean fitness, population win percentage and perfect run count.
 
 ```python
 import random
 from statistics import mean
 from collections import Counter
-import genetic_algorithm as ga
-from monster import Monster
+from genforge import genetic_algorithm as ga
+from genforge.monster import Monster
 
 ga.Halfling.generate = lambda *_: "Hero"
 for stats in [(75,60,40,25), (100,30,55,15), (50,70,15,65)]:

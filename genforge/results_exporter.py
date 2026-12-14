@@ -3,11 +3,13 @@
 import json
 from pathlib import Path
 
+DEFAULT_JSON_PATH = Path("runs/genforge_experiment.json")
+
 
 def export_results(
     generations: list[dict],
     parameters: dict,
-    output_path: str | Path = "results/genforge_experiment.json",
+    output_path: str | Path = DEFAULT_JSON_PATH,
 ) -> Path:
     """Save experiment settings and per-generation statistics as JSON.
 

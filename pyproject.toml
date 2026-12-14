@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genforge"
+version = "0.1.0"
+description = "Genetic search for hero builds in a turn-based combat simulator"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["FantasyNameGenerator==0.0.6"]
+
+[project.optional-dependencies]
+charts = ["matplotlib"]
+
+[tool.setuptools]
+packages = ["genforge"]

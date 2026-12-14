@@ -1,6 +1,6 @@
 # Class: Hero
 
-from character import Character
+from .character import Character
 
 class Hero(Character):
 
