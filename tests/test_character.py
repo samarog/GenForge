@@ -202,6 +202,41 @@ class TestCharacter(unittest.TestCase):
             Character("Generico", 100, 25, 50, 25)
 
 
+    # --------------------------------------------------------
+    # TEST 10 - REJECT FRACTIONAL ATTRIBUTE VALUES
+    # --------------------------------------------------------
+
+    def test_float_attributes_are_rejected(self):
+        """
+        Verify that fractional attributes raise TypeError.
+
+        The total still equals 200 points, so this test isolates
+        the new integer type validation from the sum constraint.
+        """
+
+        # Both fractional values are numerically valid but are not integers.
+        # The constructor must reject them before checking the point total.
+        with self.assertRaises(TypeError):
+            Hero("FractionalHero", 50.5, 50.5, 49, 50)
+
+    # --------------------------------------------------------
+    # TEST 11 - REJECT BOOLEAN ATTRIBUTE VALUES
+    # --------------------------------------------------------
+
+    def test_boolean_attributes_are_rejected(self):
+        """
+        Verify that boolean attributes raise TypeError.
+
+        Python treats True as the integer 1 in arithmetic, but
+        boolean values are not valid genotype attributes.
+        """
+
+        # This combination totals 200, because True behaves like 1.
+        # Exact type validation must reject the boolean anyway.
+        with self.assertRaises(TypeError):
+            Hero("BooleanHero", True, 99, 50, 50)
+
+
 # ============================================================
 # TEST EXECUTION
 # ============================================================

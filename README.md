@@ -67,7 +67,7 @@ In this run, G25 and G50 had the same best build while the population average ro
 
 ## Combat rules
 
-All characters must have four positive attributes totaling exactly 200 points. The genetic algorithm applies the additional HP minimum described above.
+All characters must have four positive integer attributes totaling exactly 200 points. The genetic algorithm applies the additional HP minimum described above.
 
 - Higher speed acts first. The hero wins ties.
 - A character with at least twice the opponent's speed gets a second strike at 60% damage before the opponent can respond.
