@@ -1,5 +1,7 @@
 # GenForge — Registo de alterações e validação
 
+> **Nota de atualização — 14/12/2026:** Este documento conserva o histórico das intervenções realizadas na estrutura inicial do projeto. As referências a ficheiros Python na raiz, comandos antigos, caminhos `results/`, branches e estados de commits abaixo devem ser interpretados no contexto em que foram registados; não descrevem necessariamente a organização atual do repositório. O PR #2 (`20261214_AAL`) foi integrado na `master` e a estrutura passou a utilizar o pacote `genforge/`, a pasta `runs/` para novas experiências e `reference/` para evidências de referência. Os comandos atuais são `python -m genforge`, `python -m genforge.results_visualizer` e `python -m unittest discover -s tests -p "test_*.py" -v`. Em 14/12/2026, a bateria completa foi executada no ambiente local com **52 testes aprovados**, sem falhas nem erros, após a inclusão de dois testes de validação de tipos. Consulte a entrada final para o detalhe desta atualização.
+
 **Data:** 14/12/2026  
 **Branch de trabalho:** `20261214_AAL`  
 **Commit de referência antes das alterações:** `9f00ca2` (`add benchmark tests and report`)  
@@ -536,8 +538,7 @@ Foi posteriormente executada a bateria completa de testes:
 | Genetic Algorithm | 11 |
 | Results Exporter | 4 |
 | Results Visualizer | 7 |
-| **Total** | **
-
+| **Total** | **50** |
 
 ## 14/12/2026 — Análise experimental dos resultados e validação dos gráficos
 
@@ -652,3 +653,63 @@ A evolução da melhor fitness estabilizou na geração G13, enquanto a diversid
 A análise confirma a utilidade da exportação JSON e da visualização gráfica para estudar o comportamento do algoritmo.
 
 Os resultados obtidos constituem evidências experimentais de uma execução, devendo ser complementados com experiências adicionais para permitir conclusões mais generalizáveis.
+
+---
+
+## 14/12/2026 — Validação de tipos de atributos e atualização dos testes
+
+**Contexto:** continuação do trabalho após o merge do PR #2 na `master` e a refatoração para o pacote `genforge/`.  
+**Estado:** correção de tipos implementada por um colega e validada localmente; os dois testes adicionais foram executados com sucesso. O estado de commit/PR destes testes deve ser confirmado no Git antes de os considerar integrados.
+
+### 1. Objetivo
+
+Confirmar que os quatro atributos de uma personagem (`HP`, `attack`, `defense`, `speed`) são inteiros Python, positivos e com soma igual a 200, rejeitando entradas decimais e booleanas que poderiam ultrapassar validações exclusivamente aritméticas.
+
+### 2. Implementação e responsabilidades
+
+- **Correção no módulo de produção:** efetuada por um colega em `genforge/character.py`, no commit `c703cfb` (`Add attribute type validation`). A validação utiliza `type(attribute) is int` e lança `TypeError` para tipos inválidos. Não foi necessário voltar a modificar este módulo nesta intervenção.
+- **Complemento de testes:** foram acrescentados dois métodos a `tests/test_character.py`, mantendo os nove testes anteriores:
+  - `test_float_attributes_are_rejected` — exige `TypeError` para a distribuição `[50.5, 50.5, 49, 50]`, cuja soma é 200, mas que contém números decimais.
+  - `test_boolean_attributes_are_rejected` — exige `TypeError` para `[True, 99, 50, 50]`, que soma 200 devido ao comportamento aritmético de `bool` em Python.
+- **Integração e validação:** os testes foram integrados e executados localmente pelo estudante, com assistência do ChatGPT na elaboração dos casos de teste e documentação. Os comentários e *docstrings* acrescentados ao código estão em inglês.
+
+### 3. Validação local
+
+Comando para os testes de personagens:
+
+```cmd
+python -m unittest discover -s tests -p "test_character.py" -v
+```
+
+Resultado observado: **11 testes aprovados**, em **0,003 s**, sem falhas nem erros.
+
+Comando para a bateria completa:
+
+```cmd
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Resultados confirmados:
+
+| Componente | Testes aprovados |
+|---|---:|
+| Character | 11 |
+| Battle | 8 |
+| Fitness | 11 |
+| Genetic Algorithm | 11 |
+| Results Exporter | 4 |
+| Results Visualizer | 7 |
+| **Total** | **52** |
+
+**Resultado global:** `Ran 52 tests in 0.612s` — `OK` (**0 falhas; 0 erros**).
+
+Foi também executado `python -m genforge` com sucesso, avaliando **G00 a G50** e exportando um único ficheiro `runs/genforge_experiment.json` no final. Nesta execução específica, a melhor fitness atingiu **1,0000 em G10** com o genótipo `[54, 117, 3, 26]` e manteve-se até G50. Trata-se de uma execução sem semente fixa; estes valores não são resultados estatísticos gerais.
+
+### 4. Conceitos da unidade curricular
+
+Validação de tipos e contratos de dados, hierarquia de tipos do Python (`bool` e `int`), tratamento de exceções (`TypeError`), testes unitários com `unittest`, prevenção de regressões e separação entre implementação e validação.
+
+### 5. Conclusão e próxima ação
+
+A validação de tipos implementada pelo colega está coberta pelos dois novos testes, e a bateria completa passou de **50 para 52 testes aprovados** no ambiente local. Antes de abrir um novo PR, confirmar a branch ativa e incluir apenas os ficheiros efetivamente modificados (`tests/test_character.py`, documentação e eventuais correções específicas no README), sem reintroduzir alterações já integradas na `master`.
+

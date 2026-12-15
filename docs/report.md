@@ -1,6 +1,6 @@
 ﻿# GenForge — Simulação de combate e otimização com um algoritmo genético
 
-ESGTS   |   Mestrado de Informática Aplicada   |   Programação Avançado
+ESGTS   |   Mestrado de Informática Aplicada   |   Programação Avançada
 
 **Elementos do grupo**  
 Gonçalo Amaro     /     André Lourenço     /     Rodrigo Branco
