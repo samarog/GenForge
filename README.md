@@ -138,4 +138,4 @@ The results apply to this opponent. Speed thresholds help explain why small chan
 | [results_visualizer.py](genforge/results_visualizer.py) | Chart generation |
 
 See the [report](docs/report.md), [benchmark](docs/benchmark.md) and
-[historical validation log](docs/20261214_AAL_changes.md) for the academic deliverables.
+[historical validation log](docs/test_suite.md) for the academic deliverables.
