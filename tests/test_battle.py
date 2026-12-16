@@ -1,13 +1,10 @@
 # ============================================================
 # GenForge - Battle Unit Tests
-# Advanced Programming - Master's Degree Project
 #
 # Purpose:
 # Validate the behavior of the turn-based battle simulator,
 # including battle initialization, attack order, speed bonuses,
 # fatigue mechanics, output control, and winner determination.
-#
-# Testing framework: unittest (Python Standard Library)
 # ============================================================
 
 """
@@ -63,6 +60,7 @@ class TestBattle(unittest.TestCase):
     # TEST SETUP
     # --------------------------------------------------------
 
+    # Creates fresh Hero and Monster instances for each test.
     def setUp(self):
         """
         Create fresh Hero and Monster instances before each test.
@@ -100,6 +98,7 @@ class TestBattle(unittest.TestCase):
     # TEST 1 - BATTLE INITIALIZATION
     # --------------------------------------------------------
 
+    # Verifies the initial turn number and character HP values.
     def test_initial_state(self):
         """
         Verify that a new battle starts at turn zero
@@ -126,6 +125,7 @@ class TestBattle(unittest.TestCase):
     # TEST 2 - HERO ATTACKS FIRST WHEN SPEED IS EQUAL
     # --------------------------------------------------------
 
+    # Ensures that the Hero attacks first when speeds are equal.
     def test_hero_attacks_first_when_speed_is_equal(self):
         """
         Verify that the Hero receives attack priority
@@ -165,6 +165,7 @@ class TestBattle(unittest.TestCase):
     # TEST 3 - FASTER MONSTER ATTACKS FIRST
     # --------------------------------------------------------
 
+    # Ensures that a faster Monster attacks before the Hero.
     def test_faster_monster_attacks_first(self):
         """
         Verify that a faster Monster attacks before
@@ -202,6 +203,7 @@ class TestBattle(unittest.TestCase):
     # TEST 4 - DOUBLE SPEED GRANTS AN EXTRA ATTACK
     # --------------------------------------------------------
 
+    # Verifies the extra attack when speed is at least twice the opponent's.
     def test_double_speed_grants_extra_attack(self):
         """
         Verify that a character with at least twice the
@@ -268,6 +270,7 @@ class TestBattle(unittest.TestCase):
     # TEST 5 - FATIGUE MECHANICS
     # --------------------------------------------------------
 
+    # Checks that the Hero loses 2 HP per turn from turn 10 onward.
     def test_fatigue_affects_hero_from_turn_ten(self):
         """
         Verify that fatigue starts affecting the Hero
@@ -319,6 +322,7 @@ class TestBattle(unittest.TestCase):
     # TEST 6 - SILENT BATTLE EXECUTION
     # --------------------------------------------------------
 
+    # Ensures that verbose=False produces no terminal output.
     def test_silent_simulation_does_not_print(self):
         """
         Verify that running a battle with verbose=False
@@ -349,6 +353,7 @@ class TestBattle(unittest.TestCase):
     # TEST 7 - VERBOSE BATTLE EXECUTION
     # --------------------------------------------------------
 
+    # Ensures that verbose=True displays battle information.
     def test_verbose_simulation_prints_turns(self):
         """
         Verify that running a battle with verbose=True
@@ -375,6 +380,7 @@ class TestBattle(unittest.TestCase):
     # TEST 8 - BATTLE WITH AN ALREADY DEFEATED HERO
     # --------------------------------------------------------
 
+    # Prevents battles from starting with a defeated character.
     def test_no_battle_if_hero_is_already_dead(self):
         """
         Verify that a battle does not start when

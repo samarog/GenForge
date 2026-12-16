@@ -1,4 +1,9 @@
-"""Unit tests for the GenForge JSON results visualizer."""
+# ============================================================
+# GenForge - JSON Results Visualizer Unit Tests
+#
+# Purpose:
+# Unit tests for the GenForge JSON results visualizer.
+# ============================================================
 
 import json
 import tempfile
@@ -12,6 +17,7 @@ from genforge.results_visualizer import generate_charts, load_generations
 class TestResultsVisualizer(unittest.TestCase):
     """Verify JSON validation and generation of individual PNG charts."""
 
+    # Creates temporary experiment data and isolated output directories.
     def setUp(self):
         """Create a temporary experiment and keep generated files isolated."""
 
@@ -40,12 +46,14 @@ class TestResultsVisualizer(unittest.TestCase):
         ]
         export_results(self.generations, {"population_size": 30}, self.json_path)
 
+    # Verifies that JSON generation data is loaded without modification.
     def test_load_generations_preserves_data(self):
         """Read the same generation records that were written to JSON."""
 
         # Deserialization must not alter generation order or metric values.
         self.assertEqual(load_generations(self.json_path), self.generations)
 
+    # Ensures that three nonempty PNG charts are generated.
     def test_generate_charts_creates_three_png_files(self):
         """Create one nonempty PNG image for each requested metric."""
 
@@ -59,6 +67,7 @@ class TestResultsVisualizer(unittest.TestCase):
                 self.assertGreater(output_path.stat().st_size, 100)
                 self.assertEqual(output_path.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 
+    # Verifies that chart generation does not modify the source JSON.
     def test_generate_charts_does_not_change_json(self):
         """Keep experiment results unchanged after generating all charts."""
 
@@ -67,12 +76,14 @@ class TestResultsVisualizer(unittest.TestCase):
         generate_charts(self.json_path, self.charts_dir)
         self.assertEqual(self.json_path.read_bytes(), original)
 
+    # Ensures that a missing JSON file raises FileNotFoundError.
     def test_missing_json_raises_file_not_found(self):
         """Report a missing experiment file instead of creating fake data."""
 
         with self.assertRaises(FileNotFoundError):
             generate_charts(self.directory / "missing.json", self.charts_dir)
 
+    # Rejects experiments containing no generation data.
     def test_empty_generation_list_is_rejected(self):
         """Reject experiments with no points available for plotting."""
 
@@ -80,6 +91,7 @@ class TestResultsVisualizer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-empty generations"):
             generate_charts(self.json_path, self.charts_dir)
 
+    # Rejects generation records with missing required metrics.
     def test_missing_metric_is_rejected(self):
         """Explain why a generation record without required metrics is invalid."""
 
@@ -90,6 +102,7 @@ class TestResultsVisualizer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "best_fitness"):
             generate_charts(self.json_path, self.charts_dir)
 
+    # Ensures that malformed JSON raises ValueError.
     def test_invalid_json_is_rejected(self):
         """Reject malformed JSON with a clear ValueError."""
 
