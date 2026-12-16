@@ -1,4 +1,9 @@
-"""Unit tests for exporting GenForge experiment results to JSON."""
+# ============================================================
+# GenForge - JSON Results Exporter Unit Tests
+#
+# Purpose:
+# Unit tests for exporting GenForge experiment results to JSON.
+# ============================================================
 
 import json
 import tempfile
@@ -11,6 +16,7 @@ from genforge.results_exporter import export_results
 class TestResultsExporter(unittest.TestCase):
     """Verify that exported JSON files preserve the supplied experiment data."""
 
+    # Creates an isolated temporary directory for each test.
     def setUp(self):
         """Create an isolated temporary directory for each test."""
 
@@ -19,6 +25,7 @@ class TestResultsExporter(unittest.TestCase):
         self.addCleanup(temporary_directory.cleanup)
         self.directory = Path(temporary_directory.name)
 
+    # Verifies that exported results produce a valid JSON file.
     def test_export_creates_valid_json(self):
         """Export a generation record and read it back without data loss."""
 
@@ -46,6 +53,7 @@ class TestResultsExporter(unittest.TestCase):
         self.assertEqual(data["parameters"], parameters)
         self.assertEqual(data["generations"], generations)
 
+    # Ensures that missing output directories are created automatically.
     def test_export_creates_missing_directories(self):
         """Create nested output directories automatically when needed."""
 
@@ -54,6 +62,7 @@ class TestResultsExporter(unittest.TestCase):
 
         self.assertTrue(output_path.is_file())
 
+    # Verifies that Unicode characters are preserved in exported JSON.
     def test_export_preserves_unicode(self):
         """Preserve accented characters when writing UTF-8 JSON files."""
 
@@ -66,6 +75,7 @@ class TestResultsExporter(unittest.TestCase):
 
         self.assertEqual(data["generations"][0]["best_hero"], "Herói Épico")
 
+    # Ensures that empty experiment results can be exported correctly.
     def test_export_supports_empty_results(self):
         """Store an empty generation list without producing invalid JSON."""
 

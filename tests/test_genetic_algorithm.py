@@ -1,17 +1,14 @@
 # ============================================================
 # GenForge - Genetic Algorithm Unit Tests
-# Advanced Programming - Master's Degree Project
 #
 # Purpose:
 # Verify that the genetic algorithm generates valid characters,
 # preserves attribute constraints during mutation, selects
 # suitable parents, keeps elite individuals, and evaluates
 # populations correctly.
-#
-# Testing framework: unittest (Python Standard Library)
 # ============================================================
 
-"""Unit tests for the genetic operators used by the GenForge project."""
+"""Unit tests for the genetic operators"""
 
 # Import random to control the pseudo-random operations used by
 # the genetic algorithm and make test execution reproducible.
@@ -40,6 +37,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
     # TEST SETUP AND CLEANUP
     # --------------------------------------------------------
 
+    # Saves the random state and ensures reproducible tests.
     def setUp(self):
         """Save the global random state and make each test reproducible."""
 
@@ -51,6 +49,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
         # whenever the test suite runs against the same implementation.
         random.seed(20261214)
 
+    # Restores the original random state after each test.
     def tearDown(self):
         """Restore the random state to avoid affecting other tests."""
 
@@ -62,6 +61,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
     # SHARED GENOTYPE VALIDATION
     # --------------------------------------------------------
 
+    # Helper method that validates genotype constraints.
     @staticmethod
     def assert_valid_genotype(genes):
         """Check the attribute layout and the project's point limits."""
@@ -91,6 +91,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
     # TESTS 1-3: RANDOM GENOTYPES AND INITIAL POPULATIONS
     # --------------------------------------------------------
 
+    # Verifies that generated genotypes have valid attributes totaling 200 points.
     def test_gene_generator_respects_all_constraints(self):
         """Every generated genotype must be valid, even across many samples."""
 
@@ -102,6 +103,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
             with self.subTest(sample=_):
                 self.assert_valid_genotype(ga.gene_generator())
 
+    # Ensures that the generated population has the requested size.
     def test_batch_generator_has_requested_size(self):
         """An initial population must have the requested number of individuals."""
 
@@ -115,6 +117,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
         for genes in population:
             self.assert_valid_genotype(genes)
 
+    # Verifies that requesting zero individuals returns an empty population.
     def test_zero_sized_batch_is_empty(self):
         """Requesting zero individuals must produce an empty population."""
 
@@ -126,6 +129,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
     # TESTS 4-7: MUTATION
     # --------------------------------------------------------
 
+    # Ensures that mutations preserve attribute limits and the 200-point total.
     def test_mutation_preserves_constraints(self):
         """Repeated mutations must preserve the 200-point constraint."""
 
@@ -139,6 +143,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
             parent = ga.mutate(parent)
             self.assert_valid_genotype(parent)
 
+    # Verifies that mutation does not change the original genotype.
     def test_mutation_does_not_modify_the_parent(self):
         """Mutation must return a new list without changing the original."""
 
@@ -156,6 +161,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
         # mutation attempt happens to leave the values unchanged.
         self.assertIsNot(child, parent)
 
+    # Verifies that mutation transfers points correctly between two attributes.
     def test_mutation_transfers_points_between_two_genes(self):
         """A controlled mutation transfers points without creating new ones."""
 
@@ -176,6 +182,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
         # Mutating a parent must not modify the source genotype.
         self.assertEqual(parent, [80, 40, 40, 40])
 
+    # Prevents mutation when the source attribute cannot spare points.
     def test_mutation_keeps_genotype_when_donor_is_at_minimum(self):
         """A gene at its minimum cannot donate any attribute points."""
 
@@ -199,6 +206,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
     # TESTS 8-10: TOURNAMENT SELECTION AND ELITISM
     # --------------------------------------------------------
 
+    # Ensures that tournament selection chooses the candidate with the highest fitness.
     def test_tournament_selects_best_sampled_individual(self):
         """Selection must choose the highest fitness in the sampled tournament."""
 
@@ -221,6 +229,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
         # not necessarily the best in the entire population.
         self.assertIs(chosen, candidates[2])
 
+    # Verifies that the next generation contains 30 valid genotypes.
     def test_next_generation_preserves_size_and_validity(self):
         """A new generation must contain 30 valid genotypes."""
 
@@ -242,6 +251,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
         for genes in population:
             self.assert_valid_genotype(genes)
 
+    # Ensures that elitism preserves independent copies of the two best genotypes.
     def test_next_generation_copies_the_two_best_elites(self):
         """Elitism must preserve the best two genotypes without shared lists."""
 
@@ -272,6 +282,7 @@ class TestGeneticAlgorithm(unittest.TestCase):
     # TEST 11: POPULATION EVALUATION
     # --------------------------------------------------------
 
+    # Verifies that every individual receives a fitness score.
     def test_evaluate_population_returns_fitness_for_each_individual(self):
         """Every candidate must be evaluated and receive a fitness score."""
 

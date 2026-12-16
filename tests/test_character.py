@@ -1,13 +1,10 @@
 # ============================================================
 # GenForge - Character Unit Tests
-# Advanced Programming - Master's Degree Project
 #
 # Purpose:
 # Validate the behavior of the Character, Hero, and Monster
 # classes, including attribute validation, damage handling,
 # character status, and abstract class restrictions.
-#
-# Testing framework: unittest (Python Standard Library)
 # ============================================================
 
 import unittest
@@ -27,6 +24,7 @@ class TestCharacter(unittest.TestCase):
     operations work as expected.
     """
 
+    # Creates a fresh Hero before each test.
     def setUp(self):
         """
         Create a new Hero instance before each test.
@@ -44,6 +42,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 1 - VALID HERO CREATION
     # --------------------------------------------------------
 
+    # Verifies the creation of a valid Hero with 200 attribute points.
     def test_create_valid_hero(self):
         """
         Verify that a valid Hero can be created and that
@@ -64,6 +63,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 2 - VALID MONSTER CREATION
     # --------------------------------------------------------
 
+    # Verifies the creation of a valid Monster and its role.
     def test_create_valid_monster(self):
         """
         Verify that a valid Monster can be created and
@@ -83,6 +83,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 3 - ATTRIBUTE POINT LIMIT
     # --------------------------------------------------------
 
+    # Rejects characters whose attributes do not total 200.
     def test_total_points_must_be_200(self):
         """
         Verify that a character cannot be created when
@@ -98,6 +99,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 4 - POSITIVE ATTRIBUTE VALIDATION
     # --------------------------------------------------------
 
+    # Rejects characters with non-positive attributes.
     def test_attributes_must_be_positive(self):
         """
         Verify that character attributes must respect
@@ -117,6 +119,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 5 - DAMAGE APPLICATION
     # --------------------------------------------------------
 
+    # Verifies that receiving damage reduces HP correctly.
     def test_take_damage(self):
         """
         Verify that take_damage() correctly reduces
@@ -134,6 +137,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 6 - PREVENT NEGATIVE HEALTH POINTS
     # --------------------------------------------------------
 
+    # Ensures that HP never drops below zero.
     def test_hp_cannot_be_negative(self):
         """
         Verify that health points cannot become negative,
@@ -153,6 +157,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 7 - NEGATIVE DAMAGE VALIDATION
     # --------------------------------------------------------
 
+    # Verifies that negative damage raises ValueError.
     def test_negative_damage_raises(self):
         """
         Verify that take_damage() rejects negative
@@ -168,6 +173,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 8 - CHARACTER ALIVE STATUS
     # --------------------------------------------------------
 
+    # Checks whether the is_alive property reflects the character's HP.
     def test_alive_property(self):
         """
         Verify that the is_alive property correctly
@@ -187,6 +193,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 9 - ABSTRACT CLASS INSTANTIATION
     # --------------------------------------------------------
 
+    # Prevents direct instantiation of Character.
     def test_abstract_character_cannot_be_instantiated(self):
         """
         Verify that the abstract Character class
@@ -206,6 +213,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 10 - REJECT FRACTIONAL ATTRIBUTE VALUES
     # --------------------------------------------------------
 
+    # Ensures that decimal attributes raise TypeError.
     def test_float_attributes_are_rejected(self):
         """
         Verify that fractional attributes raise TypeError.
@@ -223,6 +231,7 @@ class TestCharacter(unittest.TestCase):
     # TEST 11 - REJECT BOOLEAN ATTRIBUTE VALUES
     # --------------------------------------------------------
 
+    # Ensures that boolean attributes raise TypeError.
     def test_boolean_attributes_are_rejected(self):
         """
         Verify that boolean attributes raise TypeError.

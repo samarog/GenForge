@@ -1,12 +1,9 @@
 # ============================================================
 # GenForge - Fitness Unit Tests
-# Advanced Programming - Master's Degree Project
 #
 # Purpose:
 # Verify that the fitness evaluator correctly ranks battle
 # outcomes and rejects invalid input values.
-#
-# Testing framework: unittest (Python Standard Library)
 # ============================================================
 
 """Unit tests for the fitness scoring rules used by GenForge."""
@@ -30,6 +27,7 @@ class TestFitness(unittest.TestCase):
     # TEST SETUP
     # --------------------------------------------------------
 
+    # Creates a fresh Fitness evaluator for each test.
     def setUp(self):
         """Create a fresh fitness evaluator before each test."""
 
@@ -41,6 +39,7 @@ class TestFitness(unittest.TestCase):
     # HELPER METHOD - FITNESS CALCULATION
     # --------------------------------------------------------
 
+    # Helper method that calculates fitness using default battle parameters.
     def score(
         self,
         hero_won: bool,
@@ -72,6 +71,7 @@ class TestFitness(unittest.TestCase):
     # TEST 1 - VICTORIES MUST OUTSCORE DEFEATS
     # --------------------------------------------------------
 
+    # Ensures that victories always score higher than defeats.
     def test_victory_scores_higher_than_defeat(self):
         """Any valid victory must score higher than any valid defeat."""
 
@@ -90,6 +90,7 @@ class TestFitness(unittest.TestCase):
     # TEST 2 - FASTER VICTORIES SHOULD SCORE HIGHER
     # --------------------------------------------------------
 
+    # Verifies that faster victories receive higher fitness scores.
     def test_faster_victory_has_higher_fitness(self):
         """With equal remaining HP, fewer turns must improve victory fitness."""
 
@@ -104,6 +105,7 @@ class TestFitness(unittest.TestCase):
     # TEST 3 - REMAINING HP BREAKS TIES BETWEEN VICTORIES
     # --------------------------------------------------------
 
+    # Rewards higher remaining HP when victories take the same number of turns.
     def test_more_remaining_hp_improves_equal_turn_victories(self):
         """With equal turns, the winner with more HP must score higher."""
 
@@ -118,6 +120,7 @@ class TestFitness(unittest.TestCase):
     # TEST 4 - MORE DAMAGE SHOULD IMPROVE DEFEAT FITNESS
     # --------------------------------------------------------
 
+    # Rewards defeats that cause more damage to the Monster.
     def test_more_damage_improves_defeat_fitness(self):
         """In defeat, dealing more damage to the monster must improve fitness."""
 
@@ -134,6 +137,7 @@ class TestFitness(unittest.TestCase):
     # TEST 5 - DEFEAT WITHOUT DAMAGE SHOULD SCORE ZERO
     # --------------------------------------------------------
 
+    # Ensures that a defeat without damage scores zero.
     def test_defeat_without_damage_scores_zero(self):
         """A defeated hero scores zero when the monster loses no HP."""
 
@@ -144,6 +148,7 @@ class TestFitness(unittest.TestCase):
     # TEST 6 - PERFECT ONE-TURN VICTORY
     # --------------------------------------------------------
 
+    # Verifies that a perfect one-turn victory scores 1.0.
     def test_one_turn_victory_with_full_hp_scores_one(self):
         """A one-turn victory with no lost HP has the maximum fitness score."""
 
@@ -158,6 +163,7 @@ class TestFitness(unittest.TestCase):
     # TEST 7 - FITNESS MUST STAY WITHIN THE EXPECTED RANGE
     # --------------------------------------------------------
 
+    # Ensures that fitness scores remain between 0 and 1.
     def test_fitness_is_between_zero_and_one(self):
         """Representative valid victories and defeats must stay within [0, 1]."""
 
@@ -189,6 +195,7 @@ class TestFitness(unittest.TestCase):
     # TEST 8 - INVALID TURN COUNTS MUST BE REJECTED
     # --------------------------------------------------------
 
+    # Rejects battles with zero or negative turns.
     def test_zero_and_negative_turns_are_rejected(self):
         """The evaluator must reject nonpositive battle durations."""
 
@@ -203,6 +210,7 @@ class TestFitness(unittest.TestCase):
     # TEST 9 - INITIAL HP MUST BE POSITIVE
     # --------------------------------------------------------
 
+    # Rejects invalid initial HP values.
     def test_nonpositive_initial_hp_is_rejected(self):
         """Initial HP must be positive for both participants."""
 
@@ -223,6 +231,7 @@ class TestFitness(unittest.TestCase):
     # TEST 10 - HERO REMAINING HP MUST BE VALID
     # --------------------------------------------------------
 
+    # Rejects invalid remaining HP values for the Hero.
     def test_invalid_hero_remaining_hp_is_rejected(self):
         """Remaining hero HP cannot be negative or exceed its initial HP."""
 
@@ -236,6 +245,7 @@ class TestFitness(unittest.TestCase):
     # TEST 11 - MONSTER REMAINING HP MUST BE VALID
     # --------------------------------------------------------
 
+    # Rejects invalid remaining HP values for the Monster.
     def test_invalid_monster_remaining_hp_is_rejected(self):
         """Remaining monster HP cannot be negative or exceed its initial HP."""
 
