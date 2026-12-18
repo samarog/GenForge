@@ -149,12 +149,12 @@ def tournament_selection(results, verbose: bool = False):
 
 
 # Mutation
-def mutate(parent_genotype: list[int]) -> list[int]:
+def mutate(parent_genotype: list[int], max_mutation: int = MAX_MUTATION) -> list[int]:
     """
     Create a descendant by applying a random genetic mutation.
 
     Copies the parent's genotype and attempts to transfer
-    1 to MAX_MUTATION points from one attribute to another.
+    1 to max_mutation points from one attribute to another.
 
     Mutations preserve the total of 200 points and respect
     the minimum attribute values. If the selected source
@@ -162,10 +162,15 @@ def mutate(parent_genotype: list[int]) -> list[int]:
 
     Args:
         parent_genotype (list[int]): The parent's original genes.
+        max_mutation (int): Maximum transfer size; defaults to the original 15.
 
     Returns:
         list[int]: A new genotype, mutated or unchanged.
     """
+
+    # Reject invalid adaptive settings before consuming any random numbers.
+    if type(max_mutation) is not int or max_mutation < 1:
+        raise ValueError("max_mutation must be a positive integer.")
 
     child_genotype = parent_genotype.copy()
 
@@ -179,9 +184,9 @@ def mutate(parent_genotype: list[int]) -> list[int]:
     available_points = child_genotype[source] - minimums[source]
 
     if available_points > 0:
-        max_mutation = min(MAX_MUTATION, available_points)
+        transfer_limit = min(max_mutation, available_points)
 
-        mutation_points = random.randint(1, max_mutation)
+        mutation_points = random.randint(1, transfer_limit)
 
         child_genotype[source] -= mutation_points
         child_genotype[target] += mutation_points
@@ -268,6 +273,7 @@ def next_generation(
     results: list[tuple],
     use_crossover: bool = False,
     crossover_rate: float = 0.8,
+    mutation_limit: int = MAX_MUTATION,
 ) -> list[list[int]]:
     """
     Generate a population using elitism, tournaments, and genetic operators.
@@ -279,6 +285,7 @@ def next_generation(
         results: Evaluated individuals as (name, genotype, fitness) tuples.
         use_crossover: Enable optional two-parent arithmetic crossover.
         crossover_rate: Probability of crossover per non-elite descendant.
+        mutation_limit: Maximum transferable points; 15 by default.
 
     Returns:
         A new population containing 30 genotypes.
@@ -288,6 +295,8 @@ def next_generation(
     """
     if not 0.0 <= crossover_rate <= 1.0:
         raise ValueError("Crossover rate must be between 0 and 1.")
+    if type(mutation_limit) is not int or mutation_limit < 1:
+        raise ValueError("mutation_limit must be a positive integer.")
 
     # Elitism
     ranked = sorted(results, key=lambda result: result[2], reverse=True)
@@ -309,7 +318,12 @@ def next_generation(
             second_parent = tournament_selection(results)
             source_genes = crossover(parent[1], second_parent[1])
 
-        child_genotype = mutate(source_genes)
+        # Preserve the exact original path (including random draws) by default.
+        # Only adaptive runs provide an explicit, possibly higher transfer limit.
+        if mutation_limit == MAX_MUTATION:
+            child_genotype = mutate(source_genes)
+        else:
+            child_genotype = mutate(source_genes, max_mutation=mutation_limit)
         next_population.append(child_genotype)
 
     return next_population
