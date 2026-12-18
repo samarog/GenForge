@@ -1,5 +1,8 @@
 """Run an experiment and export its generation history."""
 
+import argparse
+import random
+
 from .genetic_algorithm import (
     ELITE_SIZE,
     GENERATIONS,
@@ -13,7 +16,34 @@ from .results_exporter import export_results
 from .fitness_diagnostics import analyze_fitness_distribution
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    """Run the original experiment or enable optional crossover for comparison."""
+    # Keep the original algorithm as the default execution mode.
+    parser = argparse.ArgumentParser(description="GenForge evolutionary experiment")
+    parser.add_argument(
+        "--crossover", action="store_true", help="Enable arithmetic crossover."
+    )
+    parser.add_argument(
+        "--crossover-rate", type=float, default=0.8,
+        help="Probability of crossover for each non-elite descendant (default: 0.8).",
+    )
+    parser.add_argument(
+        "--seed", type=int, default=None,
+        help="Fix the random seed for a reproducible experiment.",
+    )
+    args = parser.parse_args(argv)
+
+    # Invalid probabilities should fail before generating any population.
+    if not 0.0 <= args.crossover_rate <= 1.0:
+        parser.error("--crossover-rate must be between 0 and 1")
+
+    # A seed is optional; the usual run remains non-deterministic.
+    if args.seed is not None:
+        random.seed(args.seed)
+
+    if args.crossover:
+        print(f"Experimental crossover enabled (rate: {args.crossover_rate:.2f})")
+
     # Store statistics from each evaluated generation.
     # These records will be exported to JSON after the simulation.
     generation_history = []
@@ -66,7 +96,11 @@ def main() -> None:
 
         # Create next generation (except after G50)
         if generation < GENERATIONS:
-            population = next_generation(results)
+            population = next_generation(
+                results,
+                use_crossover=args.crossover,
+                crossover_rate=args.crossover_rate,
+            )
 
     # Export all evaluated generations after the evolution is complete.
     output_path = export_results(
@@ -80,7 +114,10 @@ def main() -> None:
                 "name": "Gojira",
                 "genotype": [75, 60, 40, 25]
             },
-            "random_seed": None
+            "random_seed": args.seed,
+            # Record the genetic strategy without changing previous metrics.
+            "crossover_enabled": args.crossover,
+            "crossover_rate": args.crossover_rate if args.crossover else 0.0,
         },
     )
 
