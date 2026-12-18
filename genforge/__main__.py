@@ -10,6 +10,7 @@ from .genetic_algorithm import (
     next_generation,
 )
 from .results_exporter import export_results
+from .fitness_diagnostics import analyze_fitness_distribution
 
 
 def main() -> None:
@@ -34,13 +35,19 @@ def main() -> None:
         # Calculate average fitness
         average_fitness = sum(result[2] for result in results) / len(results)
 
+        # Observe score diversity without changing fitness or selection.
+        fitness_diagnostics = analyze_fitness_distribution(results)
+
         print(
             f"G{generation:02d} | "
             f"Best: {best[0]} | "
             f"Genes: {best[1]} | "
             f"Fitness: {best[2]:.4f} | "
             f"Average: {average_fitness:.4f} | "
-            f"Unique: {unique_genotypes}/{POPULATION_SIZE}"
+            f"Unique: {unique_genotypes}/{POPULATION_SIZE} | "
+            f"Fitness values: {fitness_diagnostics['unique_fitness_4dp']}/{POPULATION_SIZE} | "
+            f"Fitness SD: {fitness_diagnostics['fitness_std_dev']:.4f} | "
+            f"Fitness mode count: {fitness_diagnostics['most_common_fitness_count']}"
         )
 
         # Save the statistics of the current generation.
@@ -52,7 +59,9 @@ def main() -> None:
             "best_fitness": best[2],
             "average_fitness": average_fitness,
             "unique_genotypes": unique_genotypes,
-            "population_size": len(population)
+            "population_size": len(population),
+            # Additional diagnostic data; existing result fields are unchanged.
+            "fitness_diagnostics": fitness_diagnostics
         })
 
         # Create next generation (except after G50)
